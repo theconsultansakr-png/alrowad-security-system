@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة الأمن الاحترافي بشركة الرواد هاى سيرفس للأمن ونقل الأموال - إدارة الرقابة والجودة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050914',
+                            900: '#0a1128',
+                            800: '#111e42',
+                            700: '#182b60',
+                        },
+                        gold: {
+                            300: '#fce38a',
+                            400: '#f5d061',
+                            500: '#d4af37',
+                            600: '#b38f1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #070d1f;
+            color: #f1f5f9;
+            background-image:
+                linear-gradient(rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 88% 92%, rgba(185, 28, 28, 0.08) 0%, transparent 45%);
+            background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a1128; }
+        ::-webkit-scrollbar-thumb { background: #26396b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+        .glass {
+            background: rgba(10, 17, 40, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+        }
+        @keyframes ptt-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7), 0 0 18px rgba(220, 38, 38, 0.6); }
+            70% { box-shadow: 0 0 0 18px rgba(212, 175, 55, 0), 0 0 30px rgba(220, 38, 38, 0.9); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 0 18px rgba(220, 38, 38, 0.6); }
+        }
+        .ptt-active {
+            animation: ptt-pulse 1s infinite;
+            background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+            border-color: #f5d061 !important;
+            transform: scale(0.96);
+        }
+        /* Formal Uncolored Print View */
+        @media print {
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+            }
+            header, nav, footer, .no-print, #toast-container { display: none !important; }
+            #print-area { display: block !important; color: #000000 !important; }
+            #print-area table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            #print-area th, #print-area td {
+                border: 1px solid #000;
+                padding: 6px 8px;
+                text-align: right;
+                font-size: 11px;
+                color: #000;
+                background: #fff !important;
+            }
+            .print-logo-box { width: 92px; height: 92px; }
+        }
+        #print-area { display: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Admin & Sector Switcher Bar -->
+    <div class="bg-navy-950 border-b border-gold-500/35 text-xs py-2 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap text-slate-300">
+                <i class="fa-solid fa-shield-halved text-gold-400"></i>
+                <span class="font-bold text-white">المستشار طنطاوي صقر</span>
+                <span class="text-gold-400">- مدير إدارة الرقابة والجودة</span>
+                <span class="text-slate-600 hidden sm:inline">|</span>
+                <span dir="ltr" class="font-mono text-slate-400">theconsultansakr@gmail.com</span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+                <div class="bg-navy-900 border border-gold-500/40 p-1 rounded-xl flex items-center gap-1">
+                    <button id="btn-sector-metro" onclick="switchSector('metro')" class="px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer bg-gold-500 text-navy-950 shadow">
+                        <i class="fa-solid fa-train-subway ml-1"></i>قطاع مترو الأنفاق (34 محطة)
+                    </button>
+                    <button id="btn-sector-hydepark" onclick="switchSector('hydepark')" class="px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-navy-800">
+                        <i class="fa-solid fa-building-shield ml-1"></i>قطاع هايد بارك (Hyde Park)
+                    </button>
+                </div>
+                <button onclick="exportFullBackup()" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-slate-700 text-gold-400 font-bold cursor-pointer">
+                    <i class="fa-solid fa-download ml-1"></i>نسخ JSON
+                </button>
+                <label class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-slate-700 text-emerald-400 font-bold cursor-pointer">
+                    <i class="fa-solid fa-upload ml-1"></i>استعادة
+                    <input type="file" accept=".json" class="hidden" onchange="importFullBackup(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="glass sticky top-0 z-40 border-b border-gold-500/35 shadow-2xl no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Official Emblem -->
+                <div class="flex items-center gap-4">
+                    <div class="relative flex-shrink-0 flex flex-col items-center">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border-2 border-gold-500 shadow-xl flex items-center justify-center overflow-hidden p-1">
+                            <img id="header-logo-img" src="" alt="شعار إدارة الرقابة والجودة - الرواد هاي سيرفيس" class="hidden w-full h-full object-contain">
+                            <svg id="header-logo-svg" viewBox="0 0 240 245" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="120" cy="108" r="94" fill="#132568" stroke="#d4af37" stroke-width="5.5"/>
+                                <circle cx="120" cy="108" r="68" fill="#ffffff" stroke="#d4af37" stroke-width="2.5"/>
+                                <defs>
+                                    <path id="topArc" d="M 42,102 A 78,78 0 1,1 198,102" />
+                                </defs>
+                                <text fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="16" font-weight="900">
+                                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">الرواد هاي سيرفيس</textPath>
+                                </text>
+                                <g stroke="#dc2626" stroke-width="1.6">
+                                    <line x1="120" y1="53" x2="120" y2="80"/>
+                                    <line x1="100" y1="56" x2="108" y2="82"/>
+                                    <line x1="140" y1="56" x2="132" y2="82"/>
+                                    <line x1="81" y1="65" x2="96" y2="86"/>
+                                    <line x1="159" y1="65" x2="144" y2="86"/>
+                                </g>
+                                <g fill="#dc2626">
+                                    <circle cx="120" cy="48" r="2.6"/>
+                                    <circle cx="96" cy="51" r="2.5"/>
+                                    <circle cx="144" cy="51" r="2.5"/>
+                                    <circle cx="76" cy="60" r="2.5"/>
+                                    <circle cx="164" cy="60" r="2.5"/>
+                                </g>
+                                <g fill="none" stroke="#dc2626" stroke-width="2">
+                                    <path d="M 60,122 Q 66,158 102,172"/>
+                                    <path d="M 180,122 Q 174,158 138,172"/>
+                                </g>
+                                <g fill="#dc2626">
+                                    <ellipse cx="64" cy="134" rx="5" ry="2.2" transform="rotate(-35 64 134)"/>
+                                    <ellipse cx="70" cy="146" rx="5" ry="2.2" transform="rotate(-25 70 146)"/>
+                                    <ellipse cx="80" cy="158" rx="5" ry="2.2" transform="rotate(-15 80 158)"/>
+                                    <ellipse cx="176" cy="134" rx="5" ry="2.2" transform="rotate(35 176 134)"/>
+                                    <ellipse cx="170" cy="146" rx="5" ry="2.2" transform="rotate(25 170 146)"/>
+                                    <ellipse cx="160" cy="158" rx="5" ry="2.2" transform="rotate(15 160 158)"/>
+                                </g>
+                                <path d="M 12,102 Q 52,96 95,114 L 98,136 Q 54,126 16,112 Z" fill="#dc2626" stroke="#0a1128" stroke-width="1.8"/>
+                                <path d="M 228,102 Q 188,96 145,114 L 142,136 Q 186,126 224,112 Z" fill="#dc2626" stroke="#0a1128" stroke-width="1.8"/>
+                                <circle cx="120" cy="96" r="11" fill="#dc2626" stroke="#0a1128" stroke-width="1.2"/>
+                                <path d="M 109,94 L 99,98 L 110,102 Z" fill="#dc2626"/>
+                                <circle cx="117" cy="94" r="1.4" fill="#ffffff"/>
+                                <g stroke="#dc2626" stroke-width="4" stroke-linecap="round">
+                                    <line x1="72" y1="176" x2="168" y2="156"/>
+                                    <line x1="72" y1="156" x2="168" y2="176"/>
+                                </g>
+                                <polygon points="68,177 78,171 76,181" fill="#dc2626"/>
+                                <polygon points="68,155 78,161 76,151" fill="#dc2626"/>
+                                <path d="M 98,108 L 142,108 L 142,146 Q 120,162 98,146 Z" fill="#ffffff" stroke="#d4af37" stroke-width="2.5"/>
+                                <path d="M 98,108 L 113,108 L 113,154 Q 105,151 98,146 Z" fill="#132568"/>
+                                <path d="M 127,108 L 142,108 L 142,146 Q 135,151 127,154 Z" fill="#dc2626"/>
+                                <text x="120" y="123" text-anchor="middle" fill="#132568" font-size="12" font-weight="900">R</text>
+                                <text x="120" y="136" text-anchor="middle" fill="#132568" font-size="12" font-weight="900">H</text>
+                                <text x="120" y="149" text-anchor="middle" fill="#132568" font-size="12" font-weight="900">S</text>
+                                <path d="M 22,188 L 218,188 L 228,224 L 204,216 L 198,226 Q 120,238 42,226 L 36,216 L 12,224 Z" fill="#132568" stroke="#d4af37" stroke-width="3.5"/>
+                                <text x="120" y="213" text-anchor="middle" fill="#ffffff" font-family="Cairo, Arial, sans-serif" font-size="19" font-weight="900">إدارة الرقابة والجودة</text>
+                            </svg>
+                        </div>
+                        <label for="logo-upload-input" class="mt-1 px-2 py-0.5 rounded bg-gold-500 hover:bg-gold-400 text-navy-950 text-[10px] font-extrabold cursor-pointer shadow whitespace-nowrap">
+                            <i class="fa-solid fa-image ml-1"></i>رفع شعار
+                            <input type="file" id="logo-upload-input" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="sector-badge" class="px-2.5 py-0.5 text-[11px] font-bold rounded bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                                قطاع مترو الأنفاق • 4 قطاعات / 34 محطة
+                            </span>
+                            <span class="flex items-center gap-1 text-xs text-emerald-400 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>قطاع الأمن فقط
+                            </span>
+                        </div>
+                        <h1 class="text-base sm:text-xl lg:text-2xl font-black text-white mt-0.5">
+                            منظومة الأمن الاحترافي بشركة الرواد هاى سيرفس للأمن ونقل الأموال
+                        </h1>
+                        <p id="sector-subtitle" class="text-xs text-slate-400">إدارة الرقابة والجودة - قطاع مترو الأنفاق (عدلي منصور / العباسية / الجامعة / إمبابة)</p>
+                    </div>
+                </div>
+
+                <!-- Clock & Radio Test -->
+                <div class="flex items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800">
+                    <div class="text-right lg:text-left">
+                        <div id="live-clock" class="text-lg font-mono font-extrabold text-gold-400">00:00:00</div>
+                        <div id="checkin-window-badge" class="text-[11px] font-bold text-slate-400">جاري الفحص...</div>
+                    </div>
+                    <button onclick="playRadioTone('full'); showToast('تم تشغيل نغمة لاسلكي الشرطة المصرية', 'gold');" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer active:scale-95 transition-all">
+                        <i class="fa-solid fa-walkie-talkie ml-1"></i>اختبار اللاسلكي
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="border-t border-slate-800/80 bg-navy-950/70 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex gap-1.5 py-2 min-w-max">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all bg-gold-500 text-navy-950">
+                    <i class="fa-solid fa-gauge-high"></i>لوحة القيادة
+                </button>
+                <button onclick="switchTab('sectors')" data-tab="sectors" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800">
+                    <i class="fa-solid fa-sitemap"></i><span id="nav-sectors-label">القطاعات والمحطات (34)</span>
+                </button>
+                <button onclick="switchTab('payroll')" data-tab="payroll" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800">
+                    <i class="fa-solid fa-users-viewfinder"></i>القوى البشرية والمرتبات
+                </button>
+                <button onclick="switchTab('instructions')" data-tab="instructions" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800">
+                    <i class="fa-solid fa-book-open-reader"></i>تعليمات البوسطات والطوارئ
+                </button>
+                <button onclick="switchTab('operations')" data-tab="operations" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800">
+                    <i class="fa-solid fa-tower-broadcast"></i>العمليات والحضور واللاسلكي
+                </button>
+                <button onclick="switchTab('reports')" data-tab="reports" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800">
+                    <i class="fa-solid fa-print"></i>التقارير والطباعة
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-xs text-slate-400">إجمالي المحطات / المواقع</div>
+                    <div id="dash-stations-count" class="text-3xl font-black text-white mt-1">34</div>
+                    <div class="text-[11px] text-gold-400 mt-1">4 قطاعات تشغيلية</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-xs text-slate-400">المشرفون (وردية 9 ساعات)</div>
+                    <div class="text-3xl font-black text-sky-400 mt-1">8</div>
+                    <div class="text-[11px] text-slate-300 mt-1">4 صباحي + 4 ليلي</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-xs text-slate-400">القوة النشطة (نوفمبر 2026)</div>
+                    <div class="text-3xl font-black text-emerald-400 mt-1">364</div>
+                    <div class="text-[11px] text-slate-300 mt-1">X-Ray / مصاعد / 8 س / مشرفون</div>
+                </div>
+                <div class="glass rounded-2xl p-4">
+                    <div class="text-xs text-slate-400">صافي مرتبات نوفمبر 2026</div>
+                    <div class="text-xl sm:text-2xl font-black text-gold-400 mt-1 font-mono">4,158,271.40</div>
+                    <div class="text-[11px] text-slate-300 mt-1">جنيه مصري</div>
+                </div>
+            </div>
+
+            <!-- Financial Summary & Workforce Distribution -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4">
+                    <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-gold-400"></i>توزيع القوى البشرية حسب المسمى الوظيفي (نوفمبر 2026)
+                    </h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>فرد أمن X-RAY (xray الفرنسيه)</span><span class="font-bold text-gold-400">181 فرداً</span></div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden"><div class="h-full bg-gold-500 rounded-full" style="width: 49.7%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>فرد أمن مصاعد (مصاعد الفرنسية)</span><span class="font-bold text-sky-400">153 فرداً</span></div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden"><div class="h-full bg-sky-500 rounded-full" style="width: 42.0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>فرد مترو 8 ساعة (الفرنسية 8ساعة)</span><span class="font-bold text-emerald-400">21 فرداً</span></div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: 5.8%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>مشرف أمن</span><span class="font-bold text-amber-400">5 مشرفين</span></div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width: 1.4%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>مشرف مترو الأنفاق (خط مترو)</span><span class="font-bold text-purple-400">4 مشرفين</span></div>
+                            <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden"><div class="h-full bg-purple-500 rounded-full" style="width: 1.1%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 glass rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-white flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-coins text-gold-400"></i>الملخص المالي للمرتبات (نوفمبر 2026)
+                        </h2>
+                        <div class="space-y-2.5 text-sm">
+                            <div class="bg-navy-950 border border-slate-800 rounded-xl p-3 flex justify-between">
+                                <span class="text-slate-400">إجمالي الاستحقاقات</span>
+                                <span class="font-mono font-bold text-emerald-400">4,314,210.66 ج</span>
+                            </div>
+                            <div class="bg-navy-950 border border-slate-800 rounded-xl p-3 flex justify-between">
+                                <span class="text-slate-400">إجمالي الاستقطاعات</span>
+                                <span class="font-mono font-bold text-red-400">155,939.26 ج</span>
+                            </div>
+                            <div class="bg-gold-500/15 border border-gold-500/40 rounded-xl p-3 flex justify-between">
+                                <span class="text-gold-300 font-bold">صافي المرتبات</span>
+                                <span class="font-mono font-black text-gold-400">4,158,271.40 ج</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-400 bg-navy-950/70 rounded-xl p-3 border border-slate-800">
+                        <strong class="text-white">توزيع البنوك:</strong> بنك الإسكندرية (233) • البنك الأهلي المصري (2) • غير محدد/نقدي (136).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: 4 SECTORS & 34 STATIONS ==================== -->
+        <section id="tab-sectors" class="tab-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 id="sectors-heading" class="text-lg font-extrabold text-white">توزيع القطاعات الأربعة والـ 34 محطة (الخط الثالث)</h2>
+                    <p class="text-xs text-slate-400">يمكنك تعديل أسماء المشرفين الصباحي والليلي (وردية 9 ساعات لكل مشرف) وحفظها تلقائياً</p>
+                </div>
+                <input type="text" id="station-search" oninput="renderSectors()" placeholder="ابحث باسم المحطة أو المشرف..." class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500 w-full sm:w-64">
+            </div>
+            <div id="sectors-container" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== TAB 3: HR & PAYROLL (NOVEMBER 2026) ==================== -->
+        <section id="tab-payroll" class="tab-panel hidden space-y-5">
+            <div class="glass rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-excel text-emerald-400"></i>سجل القوى البشرية والمرتبات (نوفمبر 2026)
+                        </h2>
+                        <p class="text-xs text-slate-400">محمّل بعينة فعلية من ملف الإكسيل • الصق أو ارفع ملف CSV لتحديث كافة الـ 374 صفاً فوراً</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <label class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-upload ml-1"></i>رفع CSV
+                            <input type="file" accept=".csv,.txt" class="hidden" onchange="handlePayrollCSV(event)">
+                        </label>
+                        <button onclick="exportPayrollCSV()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600 text-gold-400 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-download ml-1"></i>تصدير CSV
+                        </button>
+                    </div>
+                </div>
+                <textarea id="payroll-paste" rows="2" placeholder="لصق بيانات CSV بالصيغة: الكود, الاسم, الوظيفة/القسم, الاستحقاقات, الاستقطاعات, الصافي, البنك, المدة" class="w-full bg-navy-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-gold-500"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="importPayrollPaste(false)" class="px-4 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold cursor-pointer">إضافة السجلات</button>
+                    <button onclick="importPayrollPaste(true)" class="px-4 py-1.5 rounded-xl bg-red-600/80 hover:bg-red-500 text-white text-xs font-bold cursor-pointer">استبدال القائمة</button>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-5 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <input type="text" id="payroll-search" oninput="renderPayroll()" placeholder="بحث بالكود أو الاسم..." class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                    <select id="payroll-role-filter" onchange="renderPayroll()" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                        <option value="all">جميع الوظائف والأقسام</option>
+                        <option value="X-RAY">فرد أمن X-RAY</option>
+                        <option value="مصاعد">فرد أمن مصاعد</option>
+                        <option value="8 ساعة">فرد مترو 8 ساعة</option>
+                        <option value="مشرف">مشرف أمن / مترو</option>
+                    </select>
+                    <select id="payroll-bank-filter" onchange="renderPayroll()" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                        <option value="all">جميع البنوك</option>
+                        <option value="الإسكندرية">بنك الإسكندرية</option>
+                        <option value="الأهلي">البنك الأهلي المصري</option>
+                        <option value="نقدي">بدون بنك / نقدي</option>
+                    </select>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-navy-950 text-gold-400">
+                            <tr>
+                                <th class="px-3 py-3">الكود</th>
+                                <th class="px-3 py-3">الاسم</th>
+                                <th class="px-3 py-3">الوظيفة / القسم</th>
+                                <th class="px-3 py-3">الاستحقاقات</th>
+                                <th class="px-3 py-3">الاستقطاعات</th>
+                                <th class="px-3 py-3">الصافي</th>
+                                <th class="px-3 py-3">البنك</th>
+                                <th class="px-3 py-3">المدة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-tbody" class="divide-y divide-slate-800 bg-navy-900/50"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: POST INSTRUCTIONS & EMERGENCIES ==================== -->
+        <section id="tab-instructions" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- 1. X-Ray Tasks -->
+                <div class="glass rounded-2xl p-5 space-y-3">
+                    <h3 class="text-base font-extrabold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-x-ray"></i>1. مهام موظف X-Ray الأساسية
+                    </h3>
+                    <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-200 space-y-1.5 leading-relaxed">
+                        <li>خدمة العملاء والإجابة عن استفسارات الركاب.</li>
+                        <li>استقبال الأمتعة وفحصها باستخدام جهاز X-Ray.</li>
+                        <li>مراقبة شاشة الجهاز وتحليل صورة الأمتعة خلال ثوانٍ واتخاذ القرار قبل خروج الحقيبة.</li>
+                        <li>منع دخول أي مواد أو أدوات محظورة تهدد سلامة الركاب والمنشآت.</li>
+                        <li>الانتباه في الحالات غير الطبيعية وإبلاغ الشرطة عند الحاجة للتفتيش اليدوي.</li>
+                        <li>الربط بين الراكب وحقيبته وملاحظة السلوكيات المشبوهة (التوتر أو تجنب الفحص).</li>
+                    </ol>
+                    <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+                        <div class="bg-navy-950 border border-emerald-500/30 rounded-xl p-2.5">
+                            <strong class="text-emerald-400 block mb-1">التشغيل (ON):</strong>
+                            تحويل المفتاح إلى ON ← الضغط على Power ← انتظار اكتمال التشغيل.
+                        </div>
+                        <div class="bg-navy-950 border border-red-500/30 rounded-xl p-2.5">
+                            <strong class="text-red-400 block mb-1">الغلق (OFF):</strong>
+                            تحويل المفتاح إلى OFF ← انتظار انطفاء جميع المؤشرات.
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">MS:</strong> إيضاح المعادن</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">OS:</strong> المواد العضوية</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">Dark Mode:</strong> تقليل الإضاءة</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">HI:</strong> معادن عالية الكثافة</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">B/W:</strong> أبيض وأسود</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">Zoom:</strong> تكبير وتصغير</span>
+                        <span class="px-2 py-1 rounded bg-navy-800 border border-slate-700"><strong class="text-gold-400">Neg/Pos:</strong> التشريح</span>
+                    </div>
+                </div>
+
+                <!-- 2. X-Ray Screen Colors -->
+                <div class="glass rounded-2xl p-5 space-y-3">
+                    <h3 class="text-base font-extrabold text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-palette"></i>2. دلالات ألوان شاشة X-Ray
+                    </h3>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-start gap-3 bg-navy-950 p-2.5 rounded-xl border border-orange-500/40">
+                            <span class="w-16 text-center py-1 rounded font-bold bg-orange-500 text-white text-xs shrink-0">برتقالي</span>
+                            <span class="text-slate-200">المواد العضوية: الأطعمة، السكر، الدقيق، الزيوت، المخدرات، المتفجرات، الخمور، الأخشاب، الأوراق النقدية، الملابس.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-navy-950 p-2.5 rounded-xl border border-emerald-500/40">
+                            <span class="w-16 text-center py-1 rounded font-bold bg-emerald-600 text-white text-xs shrink-0">أخضر</span>
+                            <span class="text-slate-200">مواد غير عضوية: الرمل، الملح، الزجاج، الخزف، السيراميك، الجلد، مواد متفجرة/كيميائية/غاز.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-navy-950 p-2.5 rounded-xl border border-sky-500/40">
+                            <span class="w-16 text-center py-1 rounded font-bold bg-sky-600 text-white text-xs shrink-0">أزرق</span>
+                            <span class="text-slate-200">معادن خفيفة: النحاس، الفضة، المفاتيح، الأسلحة وأي سلاح أبيض (سكينة، مطوة، ساطور، مقص).</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-navy-950 p-2.5 rounded-xl border border-slate-600">
+                            <span class="w-16 text-center py-1 rounded font-bold bg-black text-white border border-slate-500 text-xs shrink-0">أسود</span>
+                            <span class="text-slate-200">معادن عالية الكثافة: الحديد، الرصاص، القصدير، الزئبق، الفوسفات.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-navy-950 p-2.5 rounded-xl border border-yellow-500/50">
+                            <span class="w-16 text-center py-1 rounded font-bold bg-black text-yellow-400 border border-yellow-400 text-[10px] shrink-0">أصفر/أسود</span>
+                            <span class="text-slate-200">الذهب، أملاح التحاليل الكيميائية، المواد المشعة (اليورانيوم، البلاتينيوم).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Prohibited Items -->
+                <div class="glass rounded-2xl p-5 space-y-3">
+                    <h3 class="text-base font-extrabold text-red-400 flex items-center gap-2">
+                        <i class="fa-solid fa-ban"></i>3. لائحة الممنوعات من دخول المترو
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200">
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• المواد القابلة للاشتعال</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• جميع أنواع الأنابيب</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• مواد البناء</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• الألعاب النارية</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• لمبات الكهرباء والفلورسنت</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• الآلات الحادة والأسلحة</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• جميع العدد الكهربائية واليدوية</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• الدراجات بجميع أنواعها</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• طيور أو حيوانات (حتى بقفص)</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• شاشات/تلفزيون أكبر من 16 بوصة</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• حقائب/كراتين/شكاير (حد أقصى 40×40 سم)</div>
+                        <div class="bg-navy-950 p-2 rounded-lg border border-red-500/20">• الأطوال (أقصى 1 متر، عدا مسطرة T)</div>
+                    </div>
+                </div>
+
+                <!-- 4. Elevators & Platforms -->
+                <div class="space-y-4">
+                    <div class="glass rounded-2xl p-5 space-y-2">
+                        <h3 class="text-base font-extrabold text-sky-400 flex items-center gap-2">
+                            <i class="fa-solid fa-elevator"></i>4. مهام فرد أمن المصاعد
+                        </h3>
+                        <ul class="text-xs sm:text-sm text-slate-200 space-y-1">
+                            <li>• التواجد الدائم داخل المصعد مع ترك الباب مغلقاً في حالات الانتظار.</li>
+                            <li>• أولوية الاستخدام لكبار السن، الحوامل، وذوي الاحتياجات الخاصة.</li>
+                            <li>• عند حدوث عطل: تهدئة وطمأنة الركاب وإبلاغ ناظر المحطة عبر Intercom.</li>
+                            <li>• التحقق من صلاحية تذاكر الركاب وإبلاغ مسؤول الغرامات عند المخالفة.</li>
+                        </ul>
+                    </div>
+                    <div class="glass rounded-2xl p-5 space-y-2">
+                        <h3 class="text-base font-extrabold text-emerald-400 flex items-center gap-2">
+                            <i class="fa-solid fa-person-walking-arrow-right"></i>5. مهام فرد أمن الأرصفة
+                        </h3>
+                        <ul class="text-xs sm:text-sm text-slate-200 space-y-1">
+                            <li>• التنبيه المستمر على الركاب بعدم الاقتراب من حافة الرصيف.</li>
+                            <li>• الاستخدام الفوري لجهاز ECO لفصل التيار عند سقوط أي راكب.</li>
+                            <li>• استخدام الميكروفون بمقدمة الرصيف لتوجيه الركاب بتعليمات السلامة.</li>
+                            <li>• منع انتظار الركاب لأكثر من رحلة وتنظيم الحركة لمنع التزاحم.</li>
+                            <li>• التحرك بطول الرصيف عند عدم وجود القطار والوقوف بالمقدمة قبل وصوله بدقيقة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6. General Rules, Fire Extinguisher & ECO -->
+                <div class="lg:col-span-2 glass rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="bg-navy-950 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <h4 class="font-extrabold text-gold-400"><i class="fa-solid fa-triangle-exclamation ml-1"></i>التعليمات العامة</h4>
+                        <ul class="space-y-1 text-slate-300 text-xs">
+                            <li>• تسليم المفقودات للمشرف ثم ناظر المحطة (ممنوع النزول للسكة).</li>
+                            <li>• ممنوع ترك الخدمة أو الاستراحة دون تنسيق مسبق مع المشرف.</li>
+                            <li>• الإبلاغ الفوري عن أي طارئ أو شبهة.</li>
+                            <li>• الالتزام باليونيفورم والمظهر العام وضبط النفس.</li>
+                            <li>• التدخل بحيادية دون عنف ومنع الركوب بدون تذكرة.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-navy-950 border border-red-500/30 rounded-xl p-4 space-y-2">
+                        <h4 class="font-extrabold text-red-400"><i class="fa-solid fa-fire-extinguisher ml-1"></i>استخدام طفاية الحريق</h4>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-300 text-xs">
+                            <li>شد تيلة الأمان.</li>
+                            <li>توجيه الخرطوم أسفل قاعدة اللهب.</li>
+                            <li>الضغط على المقبض.</li>
+                            <li>كنس الحريق من اليمين لليسار.</li>
+                        </ol>
+                        <p class="text-[11px] text-amber-300 pt-1"><strong>حالات الإخلاء الفوري:</strong> تعذر التنفس، شدة الحرارة، انعدام الرؤية، أو نقص معدات الإطفاء.</p>
+                    </div>
+                    <div class="bg-navy-950 border border-sky-500/30 rounded-xl p-4 space-y-2">
+                        <h4 class="font-extrabold text-sky-400"><i class="fa-solid fa-bolt ml-1"></i>جهاز الإيكو ECO (03-SS701)</h4>
+                        <p class="text-xs text-slate-300">يوجد <strong>3 أجهزة</strong> على الرصيف (المقدمة، المنتصف، المؤخرة) تفصل التيار عن سكة 1 و2.</p>
+                        <p class="text-[11px] text-slate-300"><strong>حالات التشغيل (6):</strong> سقوط شخص أو خطر كهرباء، ماس كهربائي، حريق قرب كهرباء، إخلاء عبر Walk Way، إيقاف القطار فوراً، انحراف القطار.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: OPERATIONS, PTT & ATTENDANCE ==================== -->
+        <section id="tab-operations" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Walkie-Talkie PTT -->
+                <div class="lg:col-span-5 glass rounded-2xl p-5 flex flex-col items-center text-center gap-4">
+                    <div>
+                        <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-walkie-talkie text-gold-400 ml-1"></i>لاسلكي الشرطة المصرية (PTT)</h2>
+                        <p class="text-xs text-slate-400">اضغط مطولاً للتحدث (Web Audio API)</p>
+                    </div>
+                    <button id="btn-ptt" type="button" class="w-36 h-36 rounded-full bg-gradient-to-br from-navy-700 to-navy-950 border-4 border-gold-500 shadow-2xl flex flex-col items-center justify-center gap-1 cursor-pointer select-none touch-none">
+                        <i class="fa-solid fa-microphone-lines text-3xl text-gold-400"></i>
+                        <span class="font-extrabold text-xs text-white">اضغط للتحدث</span>
+                    </button>
+                    <div id="radio-state-label" class="text-xs font-bold text-emerald-400">استعداد (RX) • CH-01</div>
+                </div>
+
+                <!-- Selfie Attendance (7:00-7:30) -->
+                <div class="lg:col-span-7 glass rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-base font-extrabold text-white">حضور السيلفي (7:00 - 7:30) مع GPS</h2>
+                        <span id="att-window-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300">7:00 - 7:30</span>
+                    </div>
+                    <form id="attendance-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="att-emp" required placeholder="الكود أو الاسم" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <select id="att-loc" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
+                        <div class="sm:col-span-2 flex flex-wrap gap-2 items-center">
+                            <label class="px-3 py-2 rounded-xl bg-navy-800 border border-slate-600 text-xs font-bold text-sky-400 cursor-pointer">
+                                <i class="fa-solid fa-camera ml-1"></i>التقاط / رفع سيلفي
+                                <input type="file" accept="image/*" capture="user" class="hidden" onchange="handleSelfieFile(event)">
+                            </label>
+                            <span id="att-selfie-status" class="text-xs text-slate-400">لم تُرفق صورة بعد</span>
+                            <button type="submit" class="mr-auto px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
+                                تسجيل الحضور (مع GPS)
+                            </button>
+                        </div>
+                    </form>
+                    <div id="attendance-list" class="mt-3 max-h-36 overflow-y-auto space-y-1.5 text-xs"></div>
+                </div>
+
+                <!-- Quality Inspection Forms -->
+                <div class="lg:col-span-12 glass rounded-2xl p-5">
+                    <h2 class="text-base font-extrabold text-white mb-3"><i class="fa-solid fa-clipboard-check text-gold-400 ml-1"></i>نماذج الجودة والتفتيش الميداني (SF-QC-01 / SF-QC-02 / SF-QC-05)</h2>
+                    <form id="inspection-form" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <select id="insp-form-type" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="SF-QC-01 تفتيش ميداني">SF-QC-01 تفتيش ميداني</option>
+                            <option value="SF-QC-02 ملاحظة / شكوى">SF-QC-02 ملاحظة / شكوى</option>
+                            <option value="SF-QC-05 تفتيش مفاجئ">SF-QC-05 تفتيش مفاجئ</option>
+                        </select>
+                        <select id="insp-loc" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
+                        <input type="text" id="insp-author" value="المستشار طنطاوي صقر" class="bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs rounded-xl py-2 cursor-pointer">حفظ التقرير</button>
+                        <textarea id="insp-notes" rows="2" required placeholder="تفاصيل التفتيش والتوصيات..." class="md:col-span-4 bg-navy-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white"></textarea>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: REPORTS & FORMAL PRINT ==================== -->
+        <section id="tab-reports" class="tab-panel hidden space-y-5">
+            <div class="glass rounded-2xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">التقارير والطباعة الرسمية (غير ملونة)</h2>
+                        <p class="text-xs text-slate-400">عرض رسمي نظيف مخصص للطباعة بالشعار الرسمي وتوقيع المستشار طنطاوي صقر</p>
+                    </div>
+                    <button onclick="printExecutiveReport()" class="px-5 py-2.5 rounded-xl bg-white text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer shadow">
+                        <i class="fa-solid fa-print ml-1"></i>طباعة التقرير الرسمي الآن
+                    </button>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-navy-950 text-gold-400">
+                            <tr>
+                                <th class="px-3 py-2.5">النموذج</th>
+                                <th class="px-3 py-2.5">الموقع / المحطة</th>
+                                <th class="px-3 py-2.5">المفتش</th>
+                                <th class="px-3 py-2.5">التفاصيل</th>
+                                <th class="px-3 py-2.5">التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inspections-tbody" class="divide-y divide-slate-800 bg-navy-900/50"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Formal Uncolored Print Area -->
+    <div id="print-area" class="p-8" dir="rtl">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #000; padding-bottom:10px;">
+            <div>
+                <h2 style="font-size:18px; font-weight:bold; margin:0;">شركة الرواد هاى سيرفس للأمن ونقل الأموال</h2>
+                <p id="print-sector-title" style="margin:4px 0; font-size:13px; font-weight:bold;">إدارة الرقابة والجودة - قطاع مترو الأنفاق (34 محطة)</p>
+                <p style="margin:0; font-size:12px;">المستشار طنطاوي صقر - مدير إدارة الرقابة والجودة | theconsultansakr@gmail.com</p>
+            </div>
+            <div class="print-logo-box">
+                <img id="print-logo-img" src="" alt="" style="width:92px; height:92px; object-fit:contain; display:none;">
+                <div id="print-logo-svg-wrap" style="width:92px; height:92px;"></div>
+            </div>
+        </div>
+        <h3 style="margin-top:14px; font-size:15px; font-weight:bold;">تقرير الرقابة والجودة والتفتيش الميداني</h3>
+        <p id="print-date" style="font-size:12px; margin-bottom:8px;"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>النموذج</th>
+                    <th>الموقع / المحطة</th>
+                    <th>المفتش</th>
+                    <th>التفاصيل والتوصيات</th>
+                    <th>التاريخ والوقت</th>
+                </tr>
+            </thead>
+            <tbody id="print-tbody"></tbody>
+        </table>
+        <div style="margin-top:34px; display:flex; justify-content:space-between; font-size:13px;">
+            <div>توقيع المفتش الميداني: ____________________</div>
+            <div>اعتماد مدير إدارة الرقابة والجودة: المستشار طنطاوي صقر</div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800 mt-8 py-4 text-center text-xs text-slate-500 no-print">
+        © 2026 شركة الرواد هاى سيرفس للأمن ونقل الأموال - إدارة الرقابة والجودة (قطاع الأمن فقط)
+    </footer>
+
+    <script>
+        // ===========================
+        // DATA DEFINITIONS
+        // ===========================
+        const METRO_SECTORS = [
+            {
+                id: 'adly', name: 'قطاع عدلي منصور', countLabel: '9 محطات',
+                morningSup: 'مشرف صباحي - عدلي منصور (9 س)', nightSup: 'مشرف ليلي - عدلي منصور (9 س)',
+                stations: ['عدلي منصور', 'الهايكستب', 'عمر بن الخطاب', 'قباء', 'هشام بركات', 'النزهة', 'نادي الشمس', 'ألف مسكن', 'هليوبوليس']
+            },
+            {
+                id: 'abbassia', name: 'قطاع العباسية', countLabel: '9 محطات',
+                morningSup: 'مشرف صباحي - العباسية (9 س)', nightSup: 'مشرف ليلي - العباسية (9 س)',
+                stations: ['هارون', 'الأهرام', 'كلية البنات', 'الاستاد', 'أرض المعارض', 'العباسية', 'عبده باشا', 'الجيش', 'باب الشعرية']
+            },
+            {
+                id: 'university', name: 'قطاع الجامعة', countLabel: '10 محطات',
+                morningSup: 'مشرف صباحي - الجامعة (9 س)', nightSup: 'مشرف ليلي - الجامعة (9 س)',
+                stations: ['العتبة', 'ناصر', 'ماسبيرو', 'صفاء حجازي (الزمالك)', 'الكيت كات', 'التوفيقية', 'وادي النيل', 'جامعة الدول العربية', 'بولاق الدكرور', 'جامعة القاهرة']
+            },
+            {
+                id: 'imbaba', name: 'قطاع إمبابة', countLabel: '6 محطات',
+                morningSup: 'مشرف صباحي - إمبابة (9 س)', nightSup: 'مشرف ليلي - إمبابة (9 س)',
+                stations: ['السودان', 'إمبابة', 'البوهي', 'القومية العربية', 'الطريق الدائري', 'محور روض الفرج']
+            }
+        ];
+
+        const HYDEPARK_SECTORS = [
+            {
+                id: 'hp_gates', name: 'بوابات هايد بارك الرئيسية', countLabel: '4 بوابات',
+                morningSup: 'مشرف صباحي - البوابات (9 س)', nightSup: 'مشرف ليلي - البوابات (9 س)',
+                stations: ['البوابة الرئيسية 1', 'البوابة الشرقية 2', 'البوابة الغربية 3', 'بوابة الخدمة والمقاولين']
+            },
+            {
+                id: 'hp_zones', name: 'المناطق السكنية والتجارية والعمليات', countLabel: '6 مواقع',
+                morningSup: 'مشرف صباحي - المناطق (9 س)', nightSup: 'مشرف ليلي - المناطق (9 س)',
+                stations: ['منطقة الفيلات (Sector A)', 'التاون هاوس (Sector B)', 'الحديقة المركزية', 'النادي الاجتماعي', 'المنطقة التجارية', 'غرفة الكاميرات CCTV']
+            }
+        ];
+
+        const INITIAL_PAYROLL_SAMPLE = [
+            { code: '18902', name: 'مايكل عزت فخري بدروس', role: 'فرد أمن X-RAY (xray الفرنسيه)', earnings: 12500.00, deductions: 450.00, net: 12050.00, bank: 'بنك الإسكندرية', duration: '1 سنة و4 شهور' },
+            { code: '18982', name: 'ايهاب مجدي برنس محمد', role: 'فرد أمن مصاعد (مصاعد الفرنسية)', earnings: 11200.00, deductions: 380.00, net: 10820.00, bank: 'بنك الإسكندرية', duration: '1 سنة و2 شهر' },
+            { code: '19028', name: 'عمر خيرى عبدالرحمن محمد', role: 'فرد أمن X-RAY (xray الفرنسيه)', earnings: 12100.00, deductions: 410.00, net: 11690.00, bank: 'بنك الإسكندرية', duration: '1 سنة' },
+            { code: '19150', name: 'عبد الرحمن احمد مبارك حمدان', role: 'فرد مترو 8 ساعة (الفرنسية 8ساعة)', earnings: 9800.00, deductions: 320.00, net: 9480.00, bank: 'نقدي / غير محدد', duration: '10 شهور' },
+            { code: '19154', name: 'ضياء الدين محمد حسن محمد', role: 'فرد أمن مصاعد (مصاعد الفرنسية)', earnings: 11350.00, deductions: 400.00, net: 10950.00, bank: 'بنك الإسكندرية', duration: '10 شهور' },
+            { code: '19192', name: 'طاهر كارم عبدة عبدالخالق', role: 'فرد أمن X-RAY (xray الفرنسيه)', earnings: 12300.00, deductions: 425.00, net: 11875.00, bank: 'البنك الأهلي المصري', duration: '9 شهور' },
+            { code: '19242', name: 'احمد سيد قطب على', role: 'مشرف أمن', earnings: 14800.00, deductions: 520.00, net: 14280.00, bank: 'بنك الإسكندرية', duration: '2 سنة' },
+            { code: '19409', name: 'مصطفي محمد عبد العزيز كامل', role: 'فرد أمن مصاعد (مصاعد الفرنسية)', earnings: 11100.00, deductions: 350.00, net: 10750.00, bank: 'نقدي / غير محدد', duration: '7 شهور' },
+            { code: '19524', name: 'اسلام جمعة قناوي عبدالله', role: 'مشرف مترو الأنفاق (خط مترو)', earnings: 15500.00, deductions: 600.00, net: 14900.00, bank: 'بنك الإسكندرية', duration: '2 سنة و3 شهور' }
+        ];
+
+        const LOGO_KEY = 'alrowad_qc_logo_v4';
+        let currentSector = 'metro';
+
+        let appData = {
+            sectors: JSON.parse(localStorage.getItem('alrowad_v4_metro_sectors')) || METRO_SECTORS,
+            hpSectors: JSON.parse(localStorage.getItem('alrowad_v4_hp_sectors')) || HYDEPARK_SECTORS,
+            payroll: JSON.parse(localStorage.getItem('alrowad_v4_payroll')) || INITIAL_PAYROLL_SAMPLE,
+            attendance: JSON.parse(localStorage.getItem('alrowad_v4_attendance')) || [],
+            inspections: JSON.parse(localStorage.getItem('alrowad_v4_inspections')) || [
+                { form: 'SF-QC-01 تفتيش ميداني', location: 'عدلي منصور', author: 'المستشار طنطاوي صقر', notes: 'تم مراجعة جاهزية أجهزة X-Ray وجهاز الإيكو ECO بالرصيف.', date: new Date().toLocaleString('ar-EG') }
+            ]
+        };
+
+        // ===========================
+        // SECTOR SWITCHER & LOGO
+        // ===========================
+        function switchSector(sec) {
+            currentSector = sec;
+            const bm = document.getElementById('btn-sector-metro');
+            const bh = document.getElementById('btn-sector-hydepark');
+            if (sec === 'metro') {
+                bm.className = 'px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer bg-gold-500 text-navy-950 shadow';
+                bh.className = 'px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-navy-800';
+                document.getElementById('sector-badge').textContent = 'قطاع مترو الأنفاق • 4 قطاعات / 34 محطة';
+                document.getElementById('sector-subtitle').textContent = 'إدارة الرقابة والجودة - قطاع مترو الأنفاق (عدلي منصور / العباسية / الجامعة / إمبابة)';
+                document.getElementById('nav-sectors-label').textContent = 'القطاعات والمحطات (34)';
+                document.getElementById('dash-stations-count').textContent = '34';
+                document.getElementById('print-sector-title').textContent = 'إدارة الرقابة والجودة - قطاع مترو الأنفاق (34 محطة)';
+            } else {
+                bh.className = 'px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer bg-gold-500 text-navy-950 shadow';
+                bm.className = 'px-3 py-1 rounded-lg font-extrabold text-[11px] sm:text-xs transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-navy-800';
+                document.getElementById('sector-badge').textContent = 'قطاع هايد بارك • Hyde Park';
+                document.getElementById('sector-subtitle').textContent = 'إدارة الرقابة والجودة - قطاع هايد بارك (البوابات والمناطق)';
+                document.getElementById('nav-sectors-label').textContent = 'مواقع هايد بارك (10)';
+                document.getElementById('dash-stations-count').textContent = '10';
+                document.getElementById('print-sector-title').textContent = 'إدارة الرقابة والجودة - قطاع هايد بارك (Hyde Park)';
+            }
+            populateLocationDropdowns();
+            renderSectors();
+            playRadioTone('beep');
+            showToast(`تم التبديل إلى ${sec === 'metro' ? 'قطاع مترو الأنفاق (34 محطة)' : 'قطاع هايد بارك (Hyde Park)'}`, 'gold');
+        }
+
+        function applySavedLogo() {
+            const saved = localStorage.getItem(LOGO_KEY);
+            const pWrap = document.getElementById('print-logo-svg-wrap');
+            if (saved) {
+                document.getElementById('header-logo-img').src = saved;
+                document.getElementById('header-logo-img').classList.remove('hidden');
+                document.getElementById('header-logo-svg').classList.add('hidden');
+                document.getElementById('print-logo-img').src = saved;
+                document.getElementById('print-logo-img').style.display = 'block';
+                pWrap.style.display = 'none';
+            } else {
+                document.getElementById('header-logo-img').classList.add('hidden');
+                document.getElementById('header-logo-svg').classList.remove('hidden');
+                document.getElementById('print-logo-img').style.display = 'none';
+                pWrap.style.display = 'block';
+                pWrap.innerHTML = document.getElementById('header-logo-svg').outerHTML;
+            }
+        }
+        document.getElementById('logo-upload-input').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try { localStorage.setItem(LOGO_KEY, ev.target.result); } catch {}
+                applySavedLogo();
+                showToast('تم حفظ الشعار الرسمي الجديد بنجاح', 'success');
+            };
+            r.readAsDataURL(f);
+        });
+
+        // ===========================
+        // TABS & CLOCK
+        // ===========================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = b.dataset.tab === tab
+                    ? 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all bg-gold-500 text-navy-950'
+                    : 'tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer transition-all text-slate-300 hover:bg-navy-800';
+            });
+        }
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+            const inWin = (now.getHours() === 7 && now.getMinutes() <= 30);
+            const b = document.getElementById('checkin-window-badge');
+            const t = document.getElementById('att-window-tag');
+            if (inWin) {
+                b.textContent = 'داخل نافذة الحضور (7:00 - 7:30)'; b.className = 'text-[11px] font-bold text-emerald-400';
+                if (t) { t.textContent = 'مفتوح الآن'; t.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400'; }
+            } else {
+                b.textContent = 'خارج نافذة الحضور (7:00 - 7:30)'; b.className = 'text-[11px] font-bold text-amber-400';
+                if (t) { t.textContent = 'تسجيل بديل / متأخر'; t.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-400'; }
+            }
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        // ===========================
+        // SECTORS & STATIONS
+        // ===========================
+        function renderSectors() {
+            const list = currentSector === 'metro' ? appData.sectors : appData.hpSectors;
+            const q = (document.getElementById('station-search').value || '').trim();
+            const container = document.getElementById('sectors-container');
+            container.innerHTML = list.map((sec, sIdx) => {
+                const filteredStations = sec.stations.filter(st => !q || st.includes(q) || sec.morningSup.includes(q) || sec.nightSup.includes(q));
+                if (q && !filteredStations.length) return '';
+                return `
+                <div class="glass rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-gold-400">${escapeHtml(sec.name)} <span class="text-xs text-slate-400 font-normal">(${sec.countLabel})</span></h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div class="flex items-center gap-1.5 bg-navy-950 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                                <i class="fa-solid fa-sun text-amber-400"></i>
+                                <input value="${escapeHtml(sec.morningSup)}" onchange="updateSupervisor(${sIdx}, 'morningSup', this.value)" class="bg-transparent text-white focus:outline-none w-48" title="مشرف الصباح (9 ساعات)">
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-navy-950 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                                <i class="fa-solid fa-moon text-sky-400"></i>
+                                <input value="${escapeHtml(sec.nightSup)}" onchange="updateSupervisor(${sIdx}, 'nightSup', this.value)" class="bg-transparent text-white focus:outline-none w-48" title="مشرف الليل (9 ساعات)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                        ${filteredStations.map((st, i) => `
+                            <div class="bg-navy-950/90 border border-slate-800 hover:border-gold-500/50 rounded-xl p-3 flex flex-col justify-between gap-2">
+                                <div class="text-xs font-extrabold text-white">${escapeHtml(st)}</div>
+                                <div class="flex items-center justify-between text-[10px]">
+                                    <span class="text-emerald-400 font-bold">مؤمّنة</span>
+                                    <button onclick="quickInspect('${escapeHtml(st)}')" class="text-gold-400 hover:underline cursor-pointer">تفتيش</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function updateSupervisor(sIdx, key, val) {
+            if (currentSector === 'metro') {
+                appData.sectors[sIdx][key] = val.trim();
+                localStorage.setItem('alrowad_v4_metro_sectors', JSON.stringify(appData.sectors));
+            } else {
+                appData.hpSectors[sIdx][key] = val.trim();
+                localStorage.setItem('alrowad_v4_hp_sectors', JSON.stringify(appData.hpSectors));
+            }
+            showToast('تم حفظ اسم المشرف (وردية 9 ساعات)', 'success');
+        }
+        function quickInspect(st) {
+            switchTab('operations');
+            document.getElementById('insp-loc').value = st;
+        }
+        function populateLocationDropdowns() {
+            const list = currentSector === 'metro' ? appData.sectors : appData.hpSectors;
+            const stations = list.flatMap(s => s.stations);
+            ['att-loc', 'insp-loc'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = stations.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
+            });
+        }
+
+        // ===========================
+        // PAYROLL (NOVEMBER 2026)
+        // ===========================
+        function renderPayroll() {
+            const q = (document.getElementById('payroll-search').value || '').trim();
+            const role = document.getElementById('payroll-role-filter').value;
+            const bank = document.getElementById('payroll-bank-filter').value;
+            const tbody = document.getElementById('payroll-tbody');
+            tbody.innerHTML = appData.payroll.filter(p => {
+                if (q && !p.name.includes(q) && !String(p.code).includes(q)) return false;
+                if (role !== 'all' && !p.role.includes(role)) return false;
+                if (bank !== 'all' && !p.bank.includes(bank)) return false;
+                return true;
+            }).map(p => `
+                <tr>
+                    <td class="px-3 py-2.5 font-mono text-gold-400 font-bold">${escapeHtml(p.code)}</td>
+                    <td class="px-3 py-2.5 text-white font-bold">${escapeHtml(p.name)}</td>
+                    <td class="px-3 py-2.5 text-slate-300">${escapeHtml(p.role)}</td>
+                    <td class="px-3 py-2.5 font-mono text-emerald-400">${Number(p.earnings).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td class="px-3 py-2.5 font-mono text-red-400">${Number(p.deductions).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td class="px-3 py-2.5 font-mono text-gold-300 font-extrabold">${Number(p.net).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                    <td class="px-3 py-2.5 text-sky-300">${escapeHtml(p.bank)}</td>
+                    <td class="px-3 py-2.5 text-slate-400">${escapeHtml(p.duration)}</td>
+                </tr>`).join('');
+        }
+        function importPayrollPaste(replace) {
+            const raw = document.getElementById('payroll-paste').value.trim();
+            if (!raw) { showToast('الرجاء لصق البيانات أولاً', 'info'); return; }
+            const rows = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+                const c = line.split(/[,\t;]+/).map(x => x.trim());
+                return {
+                    code: c[0] || '', name: c[1] || '', role: c[2] || 'فرد أمن',
+                    earnings: parseFloat(c[3]) || 0, deductions: parseFloat(c[4]) || 0, net: parseFloat(c[5]) || 0,
+                    bank: c[6] || 'نقدي / غير محدد', duration: c[7] || '-'
+                };
+            });
+            appData.payroll = replace ? rows : [...rows, ...appData.payroll];
+            localStorage.setItem('alrowad_v4_payroll', JSON.stringify(appData.payroll));
+            document.getElementById('payroll-paste').value = '';
+            renderPayroll();
+            showToast(`تم استيراد ${rows.length} موظف بنجاح`, 'success');
+        }
+        function handlePayrollCSV(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => { document.getElementById('payroll-paste').value = ev.target.result; showToast('تم تحميل الملف، اضغط إضافة أو استبدال', 'gold'); };
+            r.readAsText(f, 'UTF-8');
+        }
+        function exportPayrollCSV() {
+            const rows = [['الكود', 'الاسم', 'الوظيفة', 'الاستحقاقات', 'الاستقطاعات', 'الصافي', 'البنك', 'المدة'],
+                ...appData.payroll.map(p => [p.code, p.name, p.role, p.earnings, p.deductions, p.net, p.bank, p.duration])];
+            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = 'alrowad_payroll_nov2026.csv'; a.click();
+        }
+
+        // ===========================
+        // WALKIE-TALKIE (WEB AUDIO API)
+        // ===========================
+        let audioCtx = null;
+        function playRadioTone(mode = 'full') {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                if (mode === 'press' || mode === 'full') {
+                    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.1, audioCtx.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+                    const s = audioCtx.createBufferSource(); s.buffer = buf;
+                    const g = audioCtx.createGain(); g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    s.connect(g); g.connect(audioCtx.destination); s.start(now);
+                }
+                if (mode === 'beep' || mode === 'release' || mode === 'full') {
+                    const t0 = mode === 'full' ? now + 0.11 : now;
+                    [1650, 2150].forEach((f, idx) => {
+                        const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+                        o.frequency.setValueAtTime(f, t0 + idx * 0.08);
+                        g.gain.setValueAtTime(0.2, t0 + idx * 0.08); g.gain.exponentialRampToValueAtTime(0.001, t0 + idx * 0.08 + 0.1);
+                        o.connect(g); g.connect(audioCtx.destination); o.start(t0 + idx * 0.08); o.stop(t0 + idx * 0.08 + 0.1);
+                    });
+                }
+            } catch {}
+        }
+        const pttBtn = document.getElementById('btn-ptt');
+        let isTX = false;
+        const startTX = (e) => { if (e) e.preventDefault(); isTX = true; pttBtn.classList.add('ptt-active'); document.getElementById('radio-state-label').textContent = 'جاري الإرسال (TX)...'; playRadioTone('press'); };
+        const stopTX = (e) => { if (e) e.preventDefault(); if (!isTX) return; isTX = false; pttBtn.classList.remove('ptt-active'); document.getElementById('radio-state-label').textContent = 'استعداد (RX) • CH-01'; playRadioTone('release'); showToast('تم إرسال نداء اللاسلكي', 'gold'); };
+        pttBtn.addEventListener('mousedown', startTX); window.addEventListener('mouseup', stopTX);
+        pttBtn.addEventListener('touchstart', startTX, { passive: false }); pttBtn.addEventListener('touchend', stopTX, { passive: false });
+
+        // ===========================
+        // ATTENDANCE & INSPECTIONS
+        // ===========================
+        let hasSelfie = false;
+        function handleSelfieFile(e) {
+            if (e.target.files[0]) { hasSelfie = true; document.getElementById('att-selfie-status').textContent = 'تم إرفاق صورة السيلفي'; document.getElementById('att-selfie-status').className = 'text-xs text-emerald-400 font-bold'; }
+        }
+        document.getElementById('attendance-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const emp = document.getElementById('att-emp').value.trim();
+            const loc = document.getElementById('att-loc').value;
+            const entry = { emp, loc, time: new Date().toLocaleTimeString('ar-EG'), selfie: hasSelfie ? 'مرفق' : 'بدون' };
+            appData.attendance.unshift(entry);
+            localStorage.setItem('alrowad_v4_attendance', JSON.stringify(appData.attendance));
+            renderAttendance();
+            playRadioTone('full');
+            showToast(`تم تسجيل حضور ${emp} في ${loc}`, 'success');
+            document.getElementById('attendance-form').reset(); hasSelfie = false;
+            document.getElementById('att-selfie-status').textContent = 'لم تُرفق صورة بعد';
+        });
+        function renderAttendance() {
+            document.getElementById('attendance-list').innerHTML = appData.attendance.map(a => `
+                <div class="bg-navy-950 border border-slate-800 rounded-lg px-3 py-1.5 flex justify-between">
+                    <span><strong class="text-white">${escapeHtml(a.emp)}</strong> — ${escapeHtml(a.loc)}</span>
+                    <span class="text-emerald-400 font-mono">${a.time}</span>
+                </div>`).join('');
+        }
+
+        document.getElementById('inspection-form').addEventListener('submit', e => {
+            e.preventDefault();
+            appData.inspections.unshift({
+                form: document.getElementById('insp-form-type').value,
+                location: document.getElementById('insp-loc').value,
+                author: document.getElementById('insp-author').value.trim(),
+                notes: document.getElementById('insp-notes').value.trim(),
+                date: new Date().toLocaleString('ar-EG')
+            });
+            localStorage.setItem('alrowad_v4_inspections', JSON.stringify(appData.inspections));
+            document.getElementById('insp-notes').value = '';
+            renderInspections();
+            playRadioTone('beep');
+            showToast('تم حفظ نموذج التفتيش بنجاح', 'success');
+        });
+        function renderInspections() {
+            document.getElementById('inspections-tbody').innerHTML = appData.inspections.map(i => `
+                <tr>
+                    <td class="px-3 py-2 text-gold-400 font-bold">${escapeHtml(i.form)}</td>
+                    <td class="px-3 py-2 text-white">${escapeHtml(i.location)}</td>
+                    <td class="px-3 py-2 text-slate-300">${escapeHtml(i.author)}</td>
+                    <td class="px-3 py-2 text-slate-300">${escapeHtml(i.notes)}</td>
+                    <td class="px-3 py-2 font-mono text-slate-400">${escapeHtml(i.date)}</td>
+                </tr>`).join('');
+        }
+
+        // ===========================
+        // PRINT & BACKUP
+        // ===========================
+        function printExecutiveReport() {
+            applySavedLogo();
+            document.getElementById('print-date').textContent = 'تاريخ الطباعة: ' + new Date().toLocaleString('ar-EG');
+            document.getElementById('print-tbody').innerHTML = appData.inspections.map(i => `
+                <tr><td>${escapeHtml(i.form)}</td><td>${escapeHtml(i.location)}</td><td>${escapeHtml(i.author)}</td><td>${escapeHtml(i.notes)}</td><td>${escapeHtml(i.date)}</td></tr>`).join('');
+            window.print();
+        }
+        function exportFullBackup() {
+            const payload = { logo: localStorage.getItem(LOGO_KEY) || null, appData };
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+            a.download = 'alrowad_qc_full_backup.json'; a.click();
+            showToast('تم تحميل النسخة الاحتياطية JSON', 'success');
+        }
+        function importFullBackup(e) {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const p = JSON.parse(ev.target.result);
+                    if (p.logo) localStorage.setItem(LOGO_KEY, p.logo);
+                    if (p.appData) appData = p.appData;
+                    applySavedLogo(); populateLocationDropdowns(); renderSectors(); renderPayroll(); renderAttendance(); renderInspections();
+                    showToast('تمت استعادة النسخة الاحتياطية بنجاح', 'success');
+                } catch { showToast('ملف JSON غير صالح', 'info'); }
+            };
+            r.readAsText(f);
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const colors = { gold: 'border-gold-500 text-gold-300', success: 'border-emerald-500 text-emerald-300', info: 'border-sky-500 text-sky-300' };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto bg-navy-900 border-r-4 ${colors[type] || colors.info} rounded-xl px-4 py-3 shadow-2xl text-xs font-bold`;
+            el.textContent = msg; c.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[ch]);
+        }
+
+        // BOOT
+        applySavedLogo();
+        populateLocationDropdowns();
+        renderSectors();
+        renderPayroll();
+        renderAttendance();
+        renderInspections();
+    </script>
+</body>
+</html>
