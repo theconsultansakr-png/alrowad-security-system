@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d19" />
+  <title>Security Box | هايد بارك - الرواد هاي سيرفيس (RHS)</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0f172a;
+      --panel-light: #1e293b;
+      --accent: #38bdf8;
+      --safe: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    header {
+      background: linear-gradient(90deg, #0b1120, #1e293b);
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand h1 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+    .brand span { font-size: 0.72rem; color: var(--muted); display: block; }
+    .led-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      background: var(--safe);
+      color: #022c22;
+      white-space: nowrap;
+    }
+
+    .gate-bar { margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .page { display: none; padding: 12px; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: var(--accent);
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+    }
+
+    .camera-box {
+      position: relative;
+      background: #020617;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 220px;
+      border: 2px solid #334155;
+    }
+    video, canvas { width: 100%; height: 100%; object-fit: cover; }
+    .scan-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      top: 0;
+      animation: scan 2.5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scan { 0% { top: 0%; } 50% { top: 98%; } 100% { top: 0%; } }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      background: #334155;
+      flex: 1;
+      min-width: 90px;
+    }
+    .btn-primary { background: #0284c7; }
+    .btn-safe { background: var(--safe); color: #022c22; }
+    .btn-warn { background: var(--warn); color: #451a03; }
+    .btn-danger { background: var(--danger); }
+    .btn-wa { background: #16a34a; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-box {
+      background: var(--panel-light);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+    .stat-box .title { font-size: 0.74rem; color: var(--muted); }
+    .stat-box .num { font-size: 1.35rem; font-weight: bold; color: var(--accent); margin: 4px 0; }
+
+    .log-item {
+      background: var(--panel-light);
+      padding: 9px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border-right: 4px solid var(--safe);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .log-item.warn { border-right-color: var(--warn); }
+    .log-item.danger { border-right-color: var(--danger); }
+    .log-item img { width: 48px; height: 34px; border-radius: 4px; object-fit: cover; }
+
+    .rule-item {
+      background: #0b1222;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border-right: 3px solid var(--accent);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      display: flex;
+      z-index: 200;
+    }
+    nav.bottom-nav button {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 9px 4px;
+      font-size: 0.68rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    nav.bottom-nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+    nav.bottom-nav button.active { color: var(--accent); border-top: 2px solid var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>🛡️ SECURITY BOX | هايد بارك</h1>
+      <span>الرواد هاي سيرفيس (RHS) — قطاع البوابات الـ 11</span>
+    </div>
+    <div id="ledPill" class="led-pill">● آمن</div>
+  </div>
+  <div class="gate-bar">
+    <select id="activeGate" onchange="logGateSwitch()">
+      <option value="بوابة 8 (رئيسية - عمالة ومعدات)" selected>🚪 بوابة 8 (رئيسية - عمالة ومعدات)</option>
+      <option value="بوابة 4 (إنشائي رئيسي)">🚪 بوابة 4 (إنشائي رئيسي)</option>
+      <option value="بوابة 5 (إنشائي رئيسي)">🚪 بوابة 5 (إنشائي رئيسي)</option>
+      <option value="بوابة 6 (إنشائي رئيسي)">🚪 بوابة 6 (إنشائي رئيسي)</option>
+      <option value="بوابة 7 (خلفية)">🚪 بوابة 7 (خلفية)</option>
+      <option value="بوابة 9 MV (خلفية)">🚪 بوابة 9 MV (خلفية)</option>
+      <option value="بوابة مسك (خلفية)">🚪 بوابة مسك (خلفية)</option>
+      <option value="بوابة 10 (خلفية)">🚪 بوابة 10 (خلفية)</option>
+      <option value="بوابة 11 (خلفية)">🚪 بوابة 11 (خلفية)</option>
+      <option value="المول (Mall)">🏬 المول (Mall)</option>
+      <option value="منطقة الإنشاءات">🏗️ منطقة الإنشاءات</option>
+      <option value="المكاتب الإدارية الجديدة">🏢 المكاتب الإدارية الجديدة</option>
+    </select>
+  </div>
+</header>
+
+<!-- الصفحة 1: الفحص والكاميرا -->
+<div id="pageScan" class="page active">
+  <div class="card">
+    <h2>📷 الكاميرا الحية وسحب السكان (بطاقة / تصريح / معدة)</h2>
+    <div class="camera-box">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas" style="display:none;"></canvas>
+      <div class="scan-line"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="startCamera()">تشغيل الكاميرا</button>
+      <button class="btn-safe" onclick="scanAction()">🔍 سحب سكان</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📝 بيانات الدخول السريع (عمال / مقاولين / معدات)</h2>
+    <input type="text" id="personName" placeholder="اسم العامل / السائق / الزائر" style="margin-bottom:6px;" />
+    <input type="text" id="companyName" placeholder="اسم الشركة / المقاول أو نوع المعدة" style="margin-bottom:6px;" />
+    <select id="entryType" style="margin-bottom:6px;">
+      <option value="عامل / مقاول">عامل / مقاول (تصريح سارٍ + بطاقة)</option>
+      <option value="زائر">زائر (كود زيارة / ريكوست مالك)</option>
+      <option value="مورد / دليفري">مورد / شركة توصيل</option>
+      <option value="معدة / خامات">خروج/دخول معدة أو خامات بتصريح</option>
+    </select>
+    <div class="btn-row">
+      <button class="btn-safe" onclick="registerEntry('in')">✅ تسجيل دخول</button>
+      <button class="btn-warn" onclick="registerEntry('out')">🚪 تسجيل خروج</button>
+      <button class="btn-danger" onclick="triggerAlarm()">🚨 إنذار اختراق</button>
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة 2: عدادات الحركة -->
+<div id="pageCounts" class="page">
+  <div class="card">
+    <h2>📊 عدادات البوابة والحركة اللحظية</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="title">👤 عمال/أفراد دخول</div>
+        <div id="cPeopleIn" class="num">0</div>
+        <button class="btn-safe" onclick="bump('peopleIn')">+1 دخول</button>
+      </div>
+      <div class="stat-box">
+        <div class="title">🚶 عمال/أفراد خروج</div>
+        <div id="cPeopleOut" class="num">0</div>
+        <button class="btn-primary" onclick="bump('peopleOut')">+1 خروج</button>
+      </div>
+      <div class="stat-box">
+        <div class="title">🚗 عربيات</div>
+        <div id="cCars" class="num">0</div>
+        <button class="btn-safe" onclick="bump('cars')">+1 عربية</button>
+      </div>
+      <div class="stat-box">
+        <div class="title">🛠️ معدات وآلات</div>
+        <div id="cEquip" class="num">0</div>
+        <button class="btn-primary" onclick="bump('equip')">+1 معدة</button>
+      </div>
+      <div class="stat-box">
+        <div class="title">📦 خامات</div>
+        <div id="cMat" class="num">0</div>
+        <button class="btn-warn" onclick="bump('mat')">+1 خامة</button>
+      </div>
+      <div class="stat-box">
+        <div class="title">🏢 متواجد حالياً</div>
+        <div id="cInside" class="num" style="color:#4ade80;">0</div>
+        <button style="background:#475569;" onclick="resetAll()">تصفير</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👥 القوة التشغيلية المعتمدة (هايد بارك)</h2>
+    <div style="font-size:0.84rem; line-height:1.7;">
+      • <strong>الوردية الصباحية (AM):</strong> 85 فرد أمن + 6 مشرفين + 4 ليدي جارد + 3 ART<br />
+      • <strong>الوردية الليلية (PM):</strong> 76 فرد أمن + 6 مشرفين + 3 ART<br />
+      • <strong>إجمالي القوة التشغيلية والداعمة:</strong> 192 فرداً (159 سكناً في 7 شقق + 27 بدلاء + 6 دعم إداري ونظافة)
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة 3: التعليمات المستديمة والناطق الصوتي -->
+<div id="pageRules" class="page">
+  <div class="card">
+    <h2>📋 التعليمات المستديمة لضابط الأمن (الرواد هاي سيرفيس)</h2>
+    <div class="rule-item">
+      <strong>1. دخول العمال والمقاولين:</strong> التحقق من الهوية والشركة وسريان تصريح العمل. يُمنع دخول أي عامل بدون بطاقة أو تحت السن.
+      <div class="btn-row"><button class="btn-primary" onclick="speak('برجاء إبراز البطاقة الشخصية وتصريح العمل الساري. يُمنع دخول أي عامل بدون تصريح أو تحت السن.')">🔊 نطق</button></div>
+    </div>
+    <div class="rule-item">
+      <strong>2. دخول الزوار والدليفري:</strong> يُشترط وجود كود زيارة أو ريكوست من المالك، وتسجيل البيانات، ومتابعة الدليفري حتى الخروج.
+      <div class="btn-row"><button class="btn-primary" onclick="speak('أهلاً بكم في هايد بارك. برجاء تقديم كود الزيارة أو إثبات الهوية لتسجيل الدخول.')">🔊 نطق</button></div>
+    </div>
+    <div class="rule-item">
+      <strong>3. خروج المعدات والمواد:</strong> مطابقة وصف المواد والكميات مع تصريح الخروج المعتمد. يُمنع اعتماد الخروج بدون مستند رسمي.
+      <div class="btn-row"><button class="btn-primary" onclick="speak('برجاء تقديم تصريح خروج المعدات والمواد المعتمد للمطابقة قبل المغادرة.')">🔊 نطق</button></div>
+    </div>
+    <div class="rule-item">
+      <strong>4. الانضباط والمحظورات:</strong> يُحظر التواصل الشخصي مع الملاك، أو التدخين في الأماكن المحظورة، أو مغادرة النقطة قبل حضور البديل والتسليم الرسمي.
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة 4: الطوارئ والربط التليفوني -->
+<div id="pageEmergency" class="page">
+  <div class="card">
+    <h2>👑 المالك ومدير إدارة الرقابة والجودة</h2>
+    <div style="font-size:0.86rem; line-height:1.7; margin-bottom:8px;">
+      <strong>المستشار طنطاوى</strong> — مالك فكرة Security Box<br />
+      📧 <a href="mailto:titosakr555@gmail.com" style="color:var(--accent);">titosakr555@gmail.com</a>
+    </div>
+    <div class="btn-row">
+      <a href="tel:01000607382" style="flex:1; text-decoration:none;"><button class="btn-danger" style="width:100%;">📞 01000607382</button></a>
+      <a href="tel:01154282044" style="flex:1; text-decoration:none;"><button class="btn-danger" style="width:100%;">📞 01154282044</button></a>
+    </div>
+    <div class="btn-row">
+      <a href="https://wa.me/201000607382?text=بلاغ%20عاجل%20من%20بوابة%20Security%20Box%20-%20هايد%20بارك" target="_blank" style="flex:1; text-decoration:none;"><button class="btn-wa" style="width:100%;">💬 واتساب</button></a>
+      <a href="mailto:titosakr555@gmail.com?subject=تقرير%20Security%20Box%20-%20هايد%20بارك" style="flex:1; text-decoration:none;"><button class="btn-primary" style="width:100%;">📧 إيميل</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ مدير الأمن</h2>
+    <div style="font-size:0.86rem; line-height:1.7; margin-bottom:8px;">
+      <strong>Sakr</strong> — مدير الأمن<br />
+      📱 01120704404
+    </div>
+    <div class="btn-row">
+      <a href="tel:01120704404" style="flex:1; text-decoration:none;"><button class="btn-danger" style="width:100%;">📞 اتصال بـ Sakr</button></a>
+      <a href="https://wa.me/201120704404?text=بلاغ%20أمني%20عاجل%20من%20بوابة%20Security%20Box%20-%20هايد%20بارك" target="_blank" style="flex:1; text-decoration:none;"><button class="btn-wa" style="width:100%;">💬 واتساب</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🚨 السارينا متعددة الأوضاع</h2>
+    <div class="btn-row">
+      <button class="btn-danger" onclick="playSiren('ambulance')">🚑 إسعاف</button>
+      <button class="btn-primary" onclick="playSiren('police')">🚓 شرطة</button>
+      <button class="btn-danger" onclick="playSiren('siren')">🚨 طوارئ</button>
+      <button style="background:#475569;" onclick="stopSiren()">⏹️ إيقاف</button>
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة 5: السجل الزمني -->
+<div id="pageLog" class="page">
+  <div class="card">
+    <h2>🗂️ السجل الزمني (تصدير CSV)</h2>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button class="btn-primary" onclick="exportCSV()">📥 تصدير Excel / CSV</button>
+    </div>
+    <div id="logList"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="go('pageScan', this)">
+    <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>الفحص</span>
+  </button>
+  <button onclick="go('pageCounts', this)">
+    <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+    <span>العدادات</span>
+  </button>
+  <button onclick="go('pageRules', this)">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>التعليمات</span>
+  </button>
+  <button onclick="go('pageEmergency', this)">
+    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>الطوارئ</span>
+  </button>
+  <button onclick="go('pageLog', this)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>السجل</span>
+  </button>
+</nav>
+
+<script>
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const logList = document.getElementById('logList');
+  const ledPill = document.getElementById('ledPill');
+  const counts = { peopleIn: 0, peopleOut: 0, cars: 0, equip: 0, mat: 0 };
+  const logs = [];
+  let sirenTimer = null, audioCtx = null;
+
+  function go(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  async function startCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      video.srcObject = stream;
+      speak('تم تشغيل الكاميرا بنجاح.');
+    } catch (e) {
+      alert('تأكد من السماح بإذن الكاميرا في المتصفح.');
+    }
+  }
+
+  function grab() {
+    if (!video.srcObject) return '';
+    canvas.width = video.videoWidth || 320;
+    canvas.height = video.videoHeight || 240;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.5);
+  }
+
+  function speak(t) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const m = new SpeechSynthesisUtterance(t);
+      m.lang = 'ar-EG';
+      window.speechSynthesis.speak(m);
+    }
+  }
+
+  function scanAction() {
+    const img = grab();
+    const gate = document.getElementById('activeGate').value;
+    speak('تم سحب السكان بنجاح في ' + gate);
+    addLog('safe', `سحب سكان (بطاقة/تصريح) عند ${gate}`, img);
+  }
+
+  function registerEntry(dir) {
+    const name = document.getElementById('personName').value.trim() || 'غير محدد';
+    const comp = document.getElementById('companyName').value.trim() || '—';
+    const type = document.getElementById('entryType').value;
+    const gate = document.getElementById('activeGate').value;
+    const img = grab();
+
+    if (dir === 'in') {
+      bump(type.includes('معدة') ? 'equip' : 'peopleIn');
+      speak(`تم تسجيل دخول ${name}`);
+      addLog('safe', `دخول ${type}: ${name} (${comp}) — ${gate}`, img);
+    } else {
+      bump('peopleOut');
+      speak(`تم تسجيل خروج ${name}`);
+      addLog('warn', `خروج ${type}: ${name} (${comp}) — ${gate}`, img);
+    }
+    document.getElementById('personName').value = '';
+    document.getElementById('companyName').value = '';
+  }
+
+  function bump(k) {
+    counts[k]++;
+    document.getElementById('cPeopleIn').textContent = counts.peopleIn;
+    document.getElementById('cPeopleOut').textContent = counts.peopleOut;
+    document.getElementById('cCars').textContent = counts.cars;
+    document.getElementById('cEquip').textContent = counts.equip;
+    document.getElementById('cMat').textContent = counts.mat;
+    document.getElementById('cInside').textContent = Math.max(0, counts.peopleIn - counts.peopleOut);
+  }
+
+  function resetAll() {
+    Object.keys(counts).forEach(k => counts[k] = 0);
+    ['cPeopleIn','cPeopleOut','cCars','cEquip','cMat','cInside'].forEach(id => document.getElementById(id).textContent = '0');
+  }
+
+  function triggerAlarm() {
+    playSiren('siren');
+    ledPill.textContent = '● خطر';
+    ledPill.style.background = 'var(--danger)';
+    ledPill.style.color = '#fff';
+    const gate = document.getElementById('activeGate').value;
+    speak('تحذير أمني عاجل في ' + gate + '. برجاء إخطار المستشار طنطاوى ومدير الأمن فوراً.');
+    addLog('danger', `إنذار طوارئ/اختراق في ${gate}`, grab());
+  }
+
+  function playSiren(type) {
+    stopSiren();
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let hi = true;
+    const tone = (f, d) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f; g.gain.value = 0.12;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + d);
+    };
+    const f1 = type === 'ambulance' ? 750 : type === 'police' ? 980 : 1200;
+    const f2 = type === 'ambulance' ? 560 : type === 'police' ? 620 : 450;
+    sirenTimer = setInterval(() => { tone(hi ? f1 : f2, 0.25); hi = !hi; }, 300);
+  }
+
+  function stopSiren() {
+    if (sirenTimer) { clearInterval(sirenTimer); sirenTimer = null; }
+    if (audioCtx) { audioCtx.close(); audioCtx = null; }
+    ledPill.textContent = '● آمن';
+    ledPill.style.background = 'var(--safe)';
+    ledPill.style.color = '#022c22';
+  }
+
+  function logGateSwitch() {
+    addLog('safe', 'تبديل العمل إلى: ' + document.getElementById('activeGate').value, '');
+  }
+
+  function addLog(lvl, msg, img) {
+    const t = new Date().toLocaleString('ar-EG');
+    logs.unshift({ t, lvl, msg });
+    const d = document.createElement('div');
+    d.className = `log-item ${lvl}`;
+    d.innerHTML = `<div><strong>${msg}</strong><div style="font-size:0.72rem;color:var(--muted);">${t}</div></div>${img ? `<img src="${img}">` : ''}`;
+    logList.prepend(d);
+  }
+
+  function exportCSV() {
+    let csv = 'الوقت,الحالة,البيان\n';
+    logs.forEach(l => csv += `"${l.t}","${l.lvl}","${l.msg}"\n`);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'hydepark-security-box-logs.csv';
+    a.click();
+  }
+</script>
+</body>
+</html>
