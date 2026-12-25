@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنظومة الاحترافية لموقع هايد بارك | شركة الرواد هاي سيرفس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        navy: { 950: '#050914', 900: '#0a1128', 800: '#111e42', 700: '#182b60' },
+                        gold: { 300: '#fce38a', 400: '#f5d061', 500: '#d4af37', 600: '#b38f1d' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050914;
+            color: #f1f5f9;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        .glass { background: rgba(10, 17, 40, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.28); }
+        .org-box { border-radius: 14px; padding: 10px 14px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+        img { pointer-events: none; -webkit-user-drag: none; }
+        #screenshot-shield {
+            position: fixed; inset: 0; z-index: 9999; background: rgba(5,9,20,0.98);
+            display: none; align-items: center; justify-content: center; flex-direction: column;
+            text-align: center; padding: 2rem;
+        }
+        @media print {
+            body.employee-mode { display: none !important; }
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col employee-mode" oncontextmenu="return false;" ondragstart="return false;">
+
+    <!-- Screenshot / Focus Loss Protection Shield -->
+    <div id="screenshot-shield">
+        <i class="fa-solid fa-shield-halved text-6xl text-red-500 mb-4"></i>
+        <h2 class="text-2xl font-black text-white mb-2">تحذير أمني: محظور تصوير أو حفظ الشاشة</h2>
+        <p class="text-sm text-gold-400 max-w-md">تم حجب المحتوى تلقائياً لحماية بيانات شركة الرواد هاي سيرفس ومنع لقطات الشاشة أو حفظ الوسائط.</p>
+        <button onclick="document.getElementById('screenshot-shield').style.display='none'" class="mt-6 px-6 py-2.5 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-sm cursor-pointer">العودة للمنظومة</button>
+    </div>
+
+    <!-- Top Switcher & Emergency Bar -->
+    <div class="bg-navy-950 border-b border-gold-500/30 text-xs py-2 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 flex-wrap">
+                <span class="font-extrabold text-white">شركة الرواد هاي سيرفس للأمن ونقل الأموال</span>
+                <span class="text-gold-400 hidden sm:inline">9 شارع السد العالي، مدينة نصر</span>
+                <span class="px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/40 font-bold">طوارئ 16142</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <a href="metro.html" class="px-2.5 py-1 rounded bg-navy-800 hover:bg-navy-700 text-slate-300 font-bold border border-slate-700">المترو</a>
+                <a href="azhar.html" class="px-2.5 py-1 rounded bg-navy-800 hover:bg-navy-700 text-slate-300 font-bold border border-slate-700">جامع الأزهر</a>
+                <a href="hydepark.html" class="px-2.5 py-1 rounded bg-gold-500 text-navy-950 font-extrabold">هايد بارك</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass sticky top-0 z-40 border-b border-gold-500/30 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <img src="الرقابة والجوده.jpg" alt="شعار إدارة الرقابة والجودة - الرواد هاي سيرفس" class="w-14 h-14 rounded-xl bg-white object-contain border-2 border-gold-500 shrink-0 p-0.5" onerror="this.outerHTML='<div class=\'w-14 h-14 rounded-xl bg-white text-navy-950 font-black flex items-center justify-center border-2 border-gold-500 shrink-0\'>RHS</div>'">
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black text-white">المنظومة الاحترافية لموقع هايد بارك</h1>
+                    <p class="text-xs text-gold-400">هايد بارك التجمع الخامس | تشغيل 12 ساعة | إجمالي القوة بالبدلاء: 214 فرداً</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <div id="live-clock" class="px-3 py-1.5 rounded-lg bg-navy-950 border border-slate-700 font-mono text-sm font-bold text-gold-400">00:00:00</div>
+                <select id="shift-select" onchange="saveShift()" class="bg-navy-950 border border-gold-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
+                    <option value="">اختر الوردية</option>
+                    <option value="صباحي">الوردية الصباحية (99 فرداً)</option><option value="ليلي">الوردية الليلية (86 فرداً)</option>
+                </select>
+                <button onclick="openAuthModal()" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span id="auth-btn-label">تسجيل الدخول</span>
+                </button>
+                <button id="admin-edit-icon" onclick="switchTab('admin')" class="hidden px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>إدارة وتعديل الحسابات</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="border-t border-slate-800 bg-navy-950/80 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex gap-1 py-2 min-w-max text-xs font-bold">
+                <button onclick="switchTab('home')" data-tab="home" class="tab-btn px-3 py-2 rounded-lg bg-gold-500 text-navy-950">الشاشة الرئيسية</button>
+                <button onclick="switchTab('structure')" data-tab="structure" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">الهيكل الوظيفي والإداري</button>
+                <button onclick="switchTab('posts')" data-tab="posts" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">البوستات والتوجيه الصوتي</button>
+                <button onclick="switchTab('attendance')" data-tab="attendance" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">الحضور والانصراف (GPS)</button>
+                <button onclick="switchTab('chat')" data-tab="chat" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">المحادثات الداخلية <span class="bg-emerald-600 px-1.5 rounded-full text-[10px]">3</span></button>
+                <button onclick="switchTab('workers')" data-tab="workers" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">بوابة العمال والمعدات</button>
+                <button onclick="switchTab('forms')" data-tab="forms" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">النماذج الرسمية (01–08)</button>
+                <button onclick="switchTab('directory')" data-tab="directory" class="tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800">دليل الاتصال والفيديو</button>
+                <button onclick="switchTab('admin')" data-tab="admin" id="nav-admin-tab" class="hidden tab-btn px-3 py-2 rounded-lg text-red-300 hover:bg-red-950/60">لوحة الإدارة (تعديل)</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-1 space-y-6 no-print">
+
+        <!-- Auto Voice & Walkie-Talkie Dispatch Alert Bar -->
+        <div class="glass rounded-2xl p-4 border-r-4 border-r-red-500 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                    <i class="fa-solid fa-walkie-talkie text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-black text-white">نداء غرفة العمليات وإدارة الأزمات (تلقائي بعد بداية الشفت بـ 30 دقيقة)</div>
+                    <div id="broadcast-status" class="text-[11px] text-gold-300 mt-0.5">«من غرفة العمليات وإدارة الأزمات إلى الدوريات المتواجدة بالميدان، إلى جميع البوستات المتواجدة بالموقع...»</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="playFullDispatchBroadcast()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-broadcast-tower"></i>
+                    <span>بث النداء الكامل (نغمة 30 ث + جميع البوستات + توجيه المشرف)</span>
+                </button>
+                <button onclick="stopAllAudio()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-bold text-xs cursor-pointer">إيقاف الصوت</button>
+            </div>
+        </div>
+
+        <!-- Tab 1: Home -->
+        <section id="tab-home" class="tab-panel space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="glass rounded-2xl p-4"><div class="text-xs text-slate-400">المطلوب</div><div class="text-3xl font-black text-white">187</div></div><div class="glass rounded-2xl p-4"><div class="text-xs text-slate-400">البدلاء</div><div class="text-3xl font-black text-emerald-400">27</div></div><div class="glass rounded-2xl p-4"><div class="text-xs text-slate-400">الإجمالي بالبدلاء</div><div class="text-3xl font-black text-gold-400">214</div></div><div class="glass rounded-2xl p-4"><div class="text-xs text-slate-400">الدوريات</div><div class="text-xl font-black text-sky-400">1 SUV + 4</div></div>
+            </div>
+            <div class="glass rounded-2xl p-5 space-y-4">
+                <div>
+                    <h2 class="text-base font-black text-gold-400">دليل الزي الرسمي المعتمد — شركة الرواد</h2>
+                    <p class="text-xs text-slate-400">طابور الصباح 04:45 ص</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-navy-950 border border-slate-800 rounded-xl p-4"><b>فرد الأمن:</b> كاب أسود، قميص كحلي، فيست أسود، بنطلون بني، بيادة سوداء.</div><div class="bg-navy-950 border border-gold-500/40 rounded-xl p-4"><b>المشرف:</b> كاب بيج، قميص وبنطلون كحلي، فيست بيج، لاسلكي، بيادة بيج.</div><div class="bg-navy-950 border border-pink-500/30 rounded-xl p-4"><b>الليدي جارد:</b> كاب أسود، قميص كحلي، فيست أسود، بنطلون بني، لاسلكي.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Detailed Org Chart -->
+        <section id="tab-structure" class="tab-panel hidden space-y-5">
+            <div class="glass rounded-2xl p-5 space-y-5 overflow-x-auto">
+                <h2 class="text-lg font-black text-gold-400 border-b border-slate-800 pb-3">الهيكل الوظيفي والإداري المعتمد — هايد بارك</h2>
+                <div class="space-y-4 min-w-[780px]"><div class="flex justify-center"><div class="org-box bg-[#142a46] border-2 border-gold-500 max-w-md w-full"><div class="font-black text-white text-sm">إدارة الرقابة والجودة (P.O)</div><div class="text-[11px] text-gold-300">الإشراف العام، تدقيق الجودة واعتماد مؤشرات الأداء (KPIs)</div></div></div><div class="grid grid-cols-2 gap-4"><div class="bg-navy-950/80 border border-sky-500/40 rounded-2xl p-3 space-y-3"><div class="org-box bg-[#0f4c75] border border-sky-400 font-black text-sm">مدير موقع الوردية الصباحية (1)</div><div class="org-box bg-[#1b6b50] border border-emerald-400 font-black text-xs">المشرف العام للمشروع (G.SUP)</div><div class="grid grid-cols-3 gap-2 text-[11px]"><div class="bg-amber-900/30 border border-amber-500/50 rounded-xl p-2 text-center"><b>SUP D4-D6</b><div>43 فرد أمن</div></div><div class="bg-purple-900/30 border border-purple-500/50 rounded-xl p-2 text-center"><b>ليدي جارد (4)</b><div>ART (3)</div></div><div class="bg-amber-900/30 border border-amber-500/50 rounded-xl p-2 text-center"><b>SUP D1-D3</b><div>42 فرد أمن</div></div></div><div class="bg-sky-950 rounded-xl p-2 text-center text-xs font-black text-gold-400">إجمالي الصباحي: 99 فرداً</div></div><div class="bg-navy-950/80 border border-indigo-500/40 rounded-2xl p-3 space-y-3"><div class="org-box bg-[#1e3a5f] border border-indigo-400 font-black text-sm">مدير موقع الوردية الليلية (1)</div><div class="grid grid-cols-3 gap-2 text-[11px] pt-2"><div class="bg-amber-900/30 border border-amber-500/50 rounded-xl p-2 text-center"><b>SUP N4-N6</b><div>38 فرد أمن</div></div><div class="bg-red-900/30 border border-red-500/50 rounded-xl p-2 text-center"><b>ART (3)</b></div><div class="bg-amber-900/30 border border-amber-500/50 rounded-xl p-2 text-center"><b>SUP N1-N3</b><div>38 فرد أمن</div></div></div><div class="bg-indigo-950 rounded-xl p-2 text-center text-xs font-black text-gold-400">إجمالي الليلي: 86 فرداً</div></div></div><div class="grid grid-cols-3 gap-3 text-center text-xs"><div class="bg-navy-900 border border-gold-500/50 rounded-xl p-3 font-black">المطلوب: 187 فرداً</div><div class="bg-navy-900 border border-emerald-500/50 rounded-xl p-3 font-black text-emerald-400">البدلاء: 27 | الإجمالي: 214</div><div class="bg-navy-900 border border-sky-500/50 rounded-xl p-3 font-black text-sky-400">1 SUV + 4 سكوترات بنزين</div></div></div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Posts & CUSTOM VOICE RECORDING PER POST + SUPERVISOR DIRECTIVE -->
+        <section id="tab-posts" class="tab-panel hidden space-y-6">
+            <!-- Supervisor Directive Audio Card -->
+            <div class="glass rounded-2xl p-5 border-2 border-gold-500/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-black text-gold-400 flex items-center gap-2"><i class="fa-solid fa-user-tie"></i>التوجيه الصوتي للمشرف (المتابعة والمرور والاكتشافات)</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">على جميع المشرفين المرور الدوري على البوابات والقطاعات، متابعة التمام والانضباط والزي الرسمي، ورصد أي ملاحظات أو اكتشافات ورفعها فوراً لغرفة العمليات.</p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button onclick="playItemAudio('supervisor')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer"><i class="fa-solid fa-play ml-1"></i>استماع للتوجيه</button>
+                        <button onclick="toggleRecord('supervisor', this)" class="admin-only-btn hidden px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs cursor-pointer"><i class="fa-solid fa-microphone ml-1"></i>تسجيل بصوتك</button>
+                    </div>
+                </div>
+                <div id="audio-badge-supervisor" class="text-[11px] text-slate-400"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-black text-white">البوستات وتعليمات العميل (لكل بوست تسجيل صوتي مستقل)</h2>
+                    <p class="text-xs text-slate-400">عند دخولك كإدارة يظهر لك زر «تسجيل بصوتك» على كل بوست لقراءة التعليمات بصوتك وتثبيتها تلقائياً.</p>
+                </div>
+            </div>
+
+            <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div class="glass rounded-2xl p-5 space-y-3">
+                <h3 class="text-base font-black text-gold-400">دليل التعليمات الأمنية الكامل</h3>
+                <div id="chapters-container" class="space-y-2 text-xs"></div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Attendance -->
+        <section id="tab-attendance" class="tab-panel hidden space-y-4">
+            <div class="glass rounded-2xl p-5 space-y-3">
+                <h2 class="text-base font-black text-white">تسجيل الحضور والانصراف (GPS) — هايد بارك</h2>
+                <form id="att-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input id="att-name" required placeholder="اسم الفرد أو الكود" class="bg-navy-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <input id="att-post" required placeholder="البوست أو النقطة" class="bg-navy-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg py-2 cursor-pointer">تسجيل الحضور (GPS)</button>
+                </form>
+                <div id="att-log" class="space-y-1.5 text-xs"></div>
+            </div>
+        </section>
+
+        <!-- Tab 5: Chat -->
+        <section id="tab-chat" class="tab-panel hidden space-y-4">
+            <div class="glass rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-black text-gold-400">المحادثات الداخلية وتوجيهات الرقابة والجودة</h2>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-navy-800 text-slate-300">حفظ الوسائط محظور</span>
+                </div>
+                <div id="chat-messages" class="space-y-2 max-h-72 overflow-y-auto bg-navy-950/70 p-3 rounded-xl border border-slate-800 text-xs"></div>
+                <form id="chat-form" class="flex gap-2">
+                    <input id="chat-input" required placeholder="اكتب رسالة أو توجيهاً (الإدارة تطلق نغمة اللاسلكي تلقائياً)..." class="flex-1 bg-navy-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs cursor-pointer">إرسال</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tab 6: Workers -->
+        <section id="tab-workers" class="tab-panel hidden glass rounded-2xl p-5 space-y-3 text-sm">
+            <h2 class="text-base font-black text-gold-400">بوابة العمال والمعدات والمهمات</h2>
+            <div class="text-xs text-slate-200 leading-relaxed">1 سيارة دفع رباعي مجهزة + 4 سكوترات بنزين + أجهزة لاسلكي.</div>
+        </section>
+
+        <!-- Tab 7: Forms -->
+        <section id="tab-forms" class="tab-panel hidden glass rounded-2xl p-5 text-sm space-y-2">
+            <h2 class="text-base font-black text-gold-400">النماذج الرسمية (01–08)</h2>
+            <p class="text-xs text-slate-300">تقارير التسليم والاستلام، المخالفات، الأعطال، والاكتشافات والمفقودات الخاصة بموقع هايد بارك.</p>
+        </section>
+
+        <!-- Tab 8: Directory -->
+        <section id="tab-directory" class="tab-panel hidden glass rounded-2xl p-5 text-sm space-y-2">
+            <h2 class="text-base font-black text-gold-400">دليل الاتصال والفيديو</h2>
+            <p class="text-xs text-slate-300">الخط الساخن للطوارئ: <strong class="text-red-400">16142</strong> • المستشار طنطاوي صقر (مدير إدارة الرقابة والجودة للأمن).</p>
+        </section>
+
+        <!-- Tab 9: Admin Panel -->
+        <section id="tab-admin" class="tab-panel hidden space-y-4">
+            <div class="glass rounded-2xl p-5 border-2 border-red-500/40 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <h2 class="text-lg font-black text-white flex items-center gap-2"><i class="fa-solid fa-user-shield text-gold-400"></i>لوحة الإدارة العليا — إضافة وتعديل حسابات الموظفين</h2>
+                        <p class="text-xs text-gold-300">الحسابات الإدارية المعتمدة: tantawysakr66@outlook.com | theconsultansakr@gmail.com</p>
+                    </div>
+                    <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white font-bold cursor-pointer">تسجيل الخروج</button>
+                </div>
+
+                <form id="add-emp-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 bg-navy-950 p-3 rounded-xl border border-slate-800">
+                    <input id="emp-name" required placeholder="اسم الموظف" class="bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <input id="emp-code" required placeholder="الكود الوظيفي / الإيميل" class="bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <input id="emp-phone" required placeholder="رقم الهاتف" class="bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <input id="emp-post" required placeholder="مكان الحراسة / البوست" class="bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-lg py-2 cursor-pointer">+ إضافة حساب موظف</button>
+                </form>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-right border-collapse">
+                        <thead>
+                            <tr class="bg-navy-950 text-gold-400 border-b border-slate-700">
+                                <th class="p-2">الاسم</th><th class="p-2">الكود / الإيميل</th><th class="p-2">الهاتف</th><th class="p-2">مكان الحراسة</th><th class="p-2">الصلاحية</th><th class="p-2">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emp-table-body" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Login Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4 no-print">
+        <div class="glass rounded-2xl p-6 max-w-md w-full space-y-4 border-2 border-gold-500/50">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-black text-white">تسجيل الدخول للمنظومة</h3>
+                <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-300">أدخل بريد الإدارة (<span class="text-gold-400">tantawysakr66@outlook.com</span> أو <span class="text-gold-400">theconsultansakr@gmail.com</span>) للتعديل وتسجيل الصوت، أو كود الموظف للعرض وإدخال البيانات فقط.</p>
+            <form id="login-form" class="space-y-3">
+                <input id="login-identifier" required placeholder="البريد الإلكتروني أو كود الموظف" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-sm cursor-pointer">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const KEY = 'rhs_hydepark_v6_';
+        const ADMINS = ['tantawysakr66@outlook.com', 'theconsultansakr@gmail.com'];
+        const DISPATCH_INTRO = 'من غرفة العمليات وإدارة الأزمات إلى الدوريات المتواجدة بالميدان، إلى جميع البوستات المتواجدة بالموقع، موقع هايد بارك. برجاء الانتباه لتعليمات العمل وتوجيهات المشرفين.';
+        const SUPERVISOR_TEXT = 'على جميع المشرفين المرور الدوري على البوابات والقطاعات، متابعة التمام والانضباط والزي الرسمي، ورصد أي ملاحظات أو اكتشافات ورفعها فوراً لغرفة العمليات.';
+        const POSTS = [{cat:"gates",title:"البوابات الرئيسية (4 و5 و6)",m:32,n:32,t:64,desc:"فصل مسار الأفراد عن المركبات وتصوير البطاقة والمعدات."},{cat:"gates",title:"البوابات الخلفية",m:20,n:13,t:33,desc:"تصريح مسبق ومراجعة قوائم المقاولين."},{cat:"zones",title:"الإنشاءات والتشوينات",m:19,n:19,t:38,desc:"مراقبة نقل مواد البناء والمعدات."},{cat:"zones",title:"المول التجاري",m:10,n:10,t:20,desc:"تأمين المداخل التجارية والمواقف."},{cat:"patrol",title:"التدخل السريع ART",m:3,n:3,t:6,desc:"استجابة سريعة لمساندة جميع البوابات."},{cat:"patrol",title:"الليدي جارد",m:4,n:0,t:4,desc:"تأمين المداخل والخدمات النسائية."}];
+        const CHAPTERS = [{t:"الفصل الأول: المبادئ الأساسية",c:"اليقظة، الانضباط، الأمانة، الاحترام، الحياد، السرية، المسؤولية، سرعة الإبلاغ."},{t:"الفصل الثاني: الانضباط والسلوك",c:"يُحظر التواصل المباشر مع الملاك أو النوم أو التدخين."}];
+
+        let currentUser = JSON.parse(localStorage.getItem(KEY + 'user') || 'null');
+        let employees = JSON.parse(localStorage.getItem(KEY + 'employees') || '[]');
+        let chats = JSON.parse(localStorage.getItem(KEY + 'chats') || JSON.stringify([
+            { sender: 'غرفة العمليات وإدارة الأزمات', text: DISPATCH_INTRO, time: '07:00 ص', isAdmin: true }
+        ]));
+        let att = JSON.parse(localStorage.getItem(KEY + 'att') || '[]');
+        let voiceNotes = JSON.parse(localStorage.getItem(KEY + 'voices') || '{}');
+
+        let audioCtx = null, alarmInterval = null, autoBroadcastTimer = null;
+        let mediaRecorder = null, recordingChunks = [], activeRecordKey = null;
+
+        // ---------- Anti-Screenshot & Anti-Save ----------
+        document.addEventListener('keydown', e => {
+            if (e.key === 'PrintScreen' || (e.ctrlKey && ['s', 'S', 'p', 'P', 'u', 'U', 'c', 'C'].includes(e.key))) {
+                e.preventDefault();
+                document.getElementById('screenshot-shield').style.display = 'flex';
+            }
+        });
+        window.addEventListener('blur', () => {
+            if (!currentUser || !currentUser.isAdmin) {
+                document.getElementById('screenshot-shield').style.display = 'flex';
+            }
+        });
+
+        // ---------- Voice Recording (Custom Admin Voice per Post & Supervisor) ----------
+        async function toggleRecord(itemKey, btn) {
+            if (!currentUser || !currentUser.isAdmin) return openAuthModal();
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                btn.innerHTML = '<i class="fa-solid fa-microphone ml-1"></i>تسجيل بصوتك';
+                btn.classList.replace('bg-amber-600', 'bg-red-600');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordingChunks = [];
+                activeRecordKey = itemKey;
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordingChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordingChunks, { type: 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        voiceNotes[activeRecordKey] = reader.result;
+                        localStorage.setItem(KEY + 'voices', JSON.stringify(voiceNotes));
+                        updateVoiceBadges();
+                        stream.getTracks().forEach(t => t.stop());
+                    };
+                    reader.readAsDataURL(blob);
+                };
+                mediaRecorder.start();
+                btn.innerHTML = '<i class="fa-solid fa-stop ml-1"></i>إيقاف وحفظ';
+                btn.classList.replace('bg-red-600', 'bg-amber-600');
+            } catch (err) {
+                alert('يرجى السماح بصلاحية الميكروفون للتسجيل بصوتك.');
+            }
+        }
+
+        function updateVoiceBadges() {
+            const supBadge = document.getElementById('audio-badge-supervisor');
+            if (supBadge) supBadge.textContent = voiceNotes['supervisor'] ? '✔ تم حفظ توجيه بصوتك لهذا البند.' : 'سيتم القراءة بالصوت الآلي حتى تقوم بالتسجيل بصوتك.';
+            POSTS.forEach((p, idx) => {
+                const el = document.getElementById('audio-badge-post-' + idx);
+                if (el) el.textContent = voiceNotes['post-' + idx] ? '✔ مسجل بصوتك' : 'صوت آلي افتراضي';
+            });
+        }
+
+        // ---------- Audio Playback Helpers ----------
+        function stopAllAudio() {
+            if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+            document.getElementById('broadcast-status').textContent = 'تم إيقاف البث الصوتي.';
+        }
+
+        function playShortBeep(callback) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(1150, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.36);
+                setTimeout(callback, 400);
+            } catch (e) { callback(); }
+        }
+
+        function playAudioDataOrTTS(itemKey, fallbackText, onDone) {
+            if (voiceNotes[itemKey]) {
+                const audio = new Audio(voiceNotes[itemKey]);
+                audio.onended = () => { if (onDone) onDone(); };
+                audio.play().catch(() => speakText(fallbackText, onDone));
+            } else {
+                speakText(fallbackText, onDone);
+            }
+        }
+
+        function speakText(text, onDone) {
+            if (!window.speechSynthesis) { if (onDone) onDone(); return; }
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'ar-EG';
+            utter.rate = 0.95;
+            utter.volume = 1.0;
+            utter.onend = () => { if (onDone) onDone(); };
+            window.speechSynthesis.speak(utter);
+        }
+
+        window.playItemAudio = itemKey => {
+            stopAllAudio();
+            const text = itemKey === 'supervisor' ? SUPERVISOR_TEXT : (POSTS[parseInt(itemKey.split('-')[1])].title + ': ' + POSTS[parseInt(itemKey.split('-')[1])].desc);
+            playShortBeep(() => playAudioDataOrTTS(itemKey, text));
+        };
+
+        function playFullDispatchBroadcast() {
+            stopAllAudio();
+            const statusEl = document.getElementById('broadcast-status');
+            statusEl.textContent = 'جاري إطلاق نغمة اللاسلكي المرتفعة لمدة 30 ثانية...';
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const beep = () => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(1150, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.36);
+                };
+                beep();
+                alarmInterval = setInterval(beep, 500);
+                setTimeout(() => {
+                    if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+                    statusEl.textContent = 'جاري إذاعة النداء الرسمي لجميع البوستات...';
+                    const queue = [
+                        { k: 'intro', t: DISPATCH_INTRO },
+                        ...POSTS.map((p, i) => ({ k: 'post-' + i, t: p.title + ': ' + p.desc })),
+                        { k: 'supervisor', t: 'توجيه المشرف: ' + SUPERVISOR_TEXT }
+                    ];
+                    const next = idx => {
+                        if (idx >= queue.length) { statusEl.textContent = 'انتهى البث الرسمي بنجاح.'; return; }
+                        playAudioDataOrTTS(queue[idx].k, queue[idx].t, () => next(idx + 1));
+                    };
+                    next(0);
+                }, 30000);
+            } catch (e) {
+                speakText(DISPATCH_INTRO);
+            }
+        }
+
+        function saveShift() {
+            const val = document.getElementById('shift-select').value;
+            localStorage.setItem(KEY + 'shift', val);
+            if (autoBroadcastTimer) clearTimeout(autoBroadcastTimer);
+            if (val) {
+                document.getElementById('broadcast-status').textContent = 'تم بدء الشفت (' + val + '). سيتم إطلاق النداء الصوتي تلقائياً بعد 30 دقيقة.';
+                autoBroadcastTimer = setTimeout(() => playFullDispatchBroadcast(), 30 * 60 * 1000);
+            }
+        }
+
+        // ---------- Auth & Role UI ----------
+        function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); document.getElementById('auth-modal').classList.add('flex'); }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); document.getElementById('auth-modal').classList.remove('flex'); }
+        function applyRoleUI() {
+            const isAdmin = currentUser && currentUser.isAdmin;
+            document.body.classList.toggle('employee-mode', !isAdmin);
+            document.getElementById('admin-edit-icon').classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-edit-icon').classList.toggle('flex', !!isAdmin);
+            document.getElementById('nav-admin-tab').classList.toggle('hidden', !isAdmin);
+            document.querySelectorAll('.admin-only-btn').forEach(b => b.classList.toggle('hidden', !isAdmin));
+            document.getElementById('auth-btn-label').textContent = isAdmin ? 'مدير النظام (' + currentUser.id.split('@')[0] + ')' : (currentUser ? 'موظف: ' + currentUser.id : 'تسجيل الدخول');
+        }
+        document.getElementById('login-form').onsubmit = e => {
+            e.preventDefault();
+            const id = document.getElementById('login-identifier').value.trim().toLowerCase();
+            currentUser = { id, isAdmin: ADMINS.includes(id) };
+            localStorage.setItem(KEY + 'user', JSON.stringify(currentUser));
+            applyRoleUI(); closeAuthModal();
+            if (currentUser.isAdmin) switchTab('admin');
+        };
+        function logout() { currentUser = null; localStorage.removeItem(KEY + 'user'); applyRoleUI(); switchTab('home'); }
+
+        // ---------- Employees ----------
+        function renderEmployees() {
+            document.getElementById('emp-table-body').innerHTML = employees.map((emp, i) => `
+                <tr class="hover:bg-navy-900/60"><td class="p-2 font-bold text-white">${emp.name}</td><td class="p-2 font-mono text-gold-300">${emp.code}</td><td class="p-2">${emp.phone}</td><td class="p-2">${emp.post}</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-sky-900/50 text-sky-300 text-[10px]">موظف (إدخال فقط)</span></td><td class="p-2"><button onclick="deleteEmp(${i})" class="text-red-400 cursor-pointer">حذف</button></td></tr>
+            `).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">لا يوجد موظفون مضافون بعد.</td></tr>';
+        }
+        window.deleteEmp = i => { if (currentUser && currentUser.isAdmin) { employees.splice(i, 1); localStorage.setItem(KEY + 'employees', JSON.stringify(employees)); renderEmployees(); } };
+        document.getElementById('add-emp-form').onsubmit = e => {
+            e.preventDefault();
+            if (!currentUser || !currentUser.isAdmin) return;
+            employees.unshift({ name: document.getElementById('emp-name').value.trim(), code: document.getElementById('emp-code').value.trim(), phone: document.getElementById('emp-phone').value.trim(), post: document.getElementById('emp-post').value.trim() });
+            localStorage.setItem(KEY + 'employees', JSON.stringify(employees));
+            renderEmployees(); e.target.reset();
+        };
+
+        // ---------- Posts ----------
+        function renderPosts() {
+            document.getElementById('posts-grid').innerHTML = POSTS.map((p, idx) => `
+                <div class="glass rounded-2xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2">
+                        <h3 class="font-extrabold text-white text-sm">${p.title}</h3>
+                        <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-400 text-[11px] font-bold shrink-0">الإجمالي: ${p.t}</span>
+                    </div>
+                    <div class="text-xs font-bold text-emerald-400">صباحي: ${p.m} | ليلي: ${p.n}</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+                    <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="playItemAudio('post-${idx}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer"><i class="fa-solid fa-play ml-1"></i>استماع</button>
+                            <button onclick="toggleRecord('post-${idx}', this)" class="admin-only-btn hidden px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] cursor-pointer"><i class="fa-solid fa-microphone ml-1"></i>تسجيل بصوتك</button>
+                        </div>
+                        <span id="audio-badge-post-${idx}" class="text-[10px] text-slate-400"></span>
+                    </div>
+                </div>
+            `).join('');
+            updateVoiceBadges();
+        }
+
+        // ---------- Chat, Tabs, Clock, Attendance ----------
+        function renderChats() {
+            document.getElementById('chat-messages').innerHTML = chats.map(c => `<div class="p-2.5 rounded-xl border ${c.isAdmin ? 'bg-red-950/30 border-red-500/40' : 'bg-navy-900 border-slate-700'}"><div class="flex justify-between text-[10px] mb-1"><span class="font-bold ${c.isAdmin ? 'text-gold-400' : 'text-sky-400'}">${c.sender}</span><span class="text-slate-400">${c.time}</span></div><div class="text-slate-100">${c.text}</div></div>`).join('');
+        }
+        document.getElementById('chat-form').onsubmit = e => {
+            e.preventDefault();
+            const text = document.getElementById('chat-input').value.trim();
+            const isAdmin = currentUser && currentUser.isAdmin;
+            chats.push({ sender: isAdmin ? 'غرفة العمليات وإدارة الأزمات' : (currentUser ? currentUser.id : 'موظف'), text, time: new Date().toLocaleTimeString('ar-EG'), isAdmin });
+            localStorage.setItem(KEY + 'chats', JSON.stringify(chats));
+            renderChats(); e.target.reset();
+            if (isAdmin) playShortBeep(() => speakText('رسالة عاجلة من غرفة العمليات وإدارة الأزمات: ' + text));
+        };
+        function switchTab(id) {
+            if (id === 'admin' && (!currentUser || !currentUser.isAdmin)) return openAuthModal();
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('tab-' + id).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = b.dataset.tab === id ? 'tab-btn px-3 py-2 rounded-lg bg-gold-500 text-navy-950' : 'tab-btn px-3 py-2 rounded-lg text-slate-300 hover:bg-navy-800';
+            });
+        }
+        document.getElementById('chapters-container').innerHTML = CHAPTERS.map(ch => `<details class="bg-navy-950 border border-slate-800 rounded-xl p-3 cursor-pointer"><summary class="font-bold text-white">${ch.t}</summary><p class="text-slate-300 mt-2 leading-relaxed">${ch.c}</p></details>`).join('');
+        setInterval(() => document.getElementById('live-clock').textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }), 1000);
+        function renderAtt() {
+            document.getElementById('att-log').innerHTML = att.map(a => `<div class="bg-navy-950 border border-slate-800 rounded-lg p-2 flex justify-between"><span><b>${a.name}</b> — ${a.post} <span class="text-sky-400 mr-2">${a.gps}</span></span><span class="text-emerald-400 font-mono">${a.time}</span></div>`).join('');
+        }
+        document.getElementById('att-form').onsubmit = e => {
+            e.preventDefault();
+            const save = gps => { att.unshift({ name: document.getElementById('att-name').value.trim(), post: document.getElementById('att-post').value.trim(), gps, time: new Date().toLocaleTimeString('ar-EG') }); localStorage.setItem(KEY + 'att', JSON.stringify(att)); renderAtt(); e.target.reset(); };
+            if (!navigator.geolocation) return save('GPS غير مدعوم');
+            navigator.geolocation.getCurrentPosition(p => save(`${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`), () => save('تعذر تحديد GPS'));
+        };
+
+        renderPosts();
+        applyRoleUI();
+        renderEmployees();
+        renderChats();
+        renderAtt();
+    </script>
+</body>
+</html>
